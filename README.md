@@ -86,16 +86,8 @@ JavaScript と CSS は同じディレクトリに配置します。`<script>` �
 この理由を知るにはコードで `p_assetUrl` を確認します。
 
 ~~~html
-<!--[if IE 5]>
-<style type="text/css">
-@media tty {
-    i {content : "\";/*" "*/}}; @import '/assets/ie5win.css'; {;}/*";}
-}/* */
-@media tty {
-    i {content : "\";/*" "*/}}@m; @import '/assets/ie55.css'; /*";}
-}/* */
-</style>
-<![endif]-->
+<!--[if (gte IE 5.5000)&(lt IE 6)]><link href="/assets/ie55.css" rel="stylesheet" type="text/css"><![endif]-->
+<!--[if lt IE 5.5000]><link href="/assets/ie5win.css" rel="stylesheet" type="text/css"><![endif]-->
 <!--[if IE 6]><link href="/assets/ie6.css" rel="stylesheet" type="text/css"><![endif]-->
 <!--[if (IE 7)|(IEMobile)]><link href="/assets/ie7.css" rel="stylesheet" type="text/css"><![endif]-->
 <!--[if IE 8]><link href="/assets/ie8.css" rel="stylesheet" type="text/css"><![endif]-->
