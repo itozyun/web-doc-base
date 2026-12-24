@@ -20,10 +20,8 @@ p {
         }
     }
 
-    tr, li, dd {
-        & {
-            line-height : size.$BASE_LINE_HEIGHT;
-        }
+    tr &, li &, dd & {
+        line-height : size.$BASE_LINE_HEIGHT;
     }
 
 /*  Phone

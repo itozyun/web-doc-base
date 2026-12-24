@@ -10,6 +10,9 @@
         margin : 0 0 .5em;
     }
     blockquote {
+        ol, ul {
+            padding-left : 1em;
+        }
         pre {
             margin : 1em 0;
         }

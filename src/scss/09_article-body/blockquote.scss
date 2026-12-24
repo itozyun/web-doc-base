@@ -122,7 +122,7 @@ blockquote {
         &:before, &:after {
             @include column-span-all;
         }
-        & blockquote {
+        & blockquote, tr &, li &, dl & {
             @include column-span-none;
             @include supports(column-span){
                 margin : 0 0 1em;
