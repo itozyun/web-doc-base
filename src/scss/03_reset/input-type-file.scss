@@ -1,0 +1,19 @@
+/*  Reset <input type=file>
+------------------------------------------------------------------------------------- */
+@use "../01_var/ua" as ua;
+@use "../01_var/canuse" as canuse;
+
+@use "./_/InputResetter" as *;
+
+[type="file"] {
+    @if canuse.$ATTRIBUTE_SELECTOR {
+        @if ua.$Modern {
+            &::-webkit-file-upload-button {
+                // letter-spacing : -3px; // Chrome 152
+            }
+            &::file-selector-button {
+                font-family : inherit; // Firefox 155
+            }
+        }
+    }
+}

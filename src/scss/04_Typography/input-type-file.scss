@@ -1,0 +1,83 @@
+/* [parts] 
+ *
+ * <a href> <input type=submit> <input type=button> <input type=reset> にボタン状スタイルを当てる
+------------------------------------------------------------------------------------- */
+/* # BOX MODEL
+ *
+ * @see InputStyle
+ *   [type=file] が border-box なのは、
+ *     * Gecko ?
+ *     * Opera ?
+ *     - IE 5~5.5
+ *     - IE 6~7
+ *
+ *  
+ *
+------------------------------------------------------------------------------------- */
+@use "sass:math";
+
+@use "../01_var/ua" as ua;
+@use "../01_var/size" as size;
+@use "../01_var/color" as color;
+@use "../01_var/canuse" as canuse;
+@use "../01_var/quirks" as quirks;
+
+@use "../02_mixin/active-focus-pseudo-class" as *;
+@use "../02_mixin/border-color" as *;
+@use "../02_mixin/box-sizing" as *;
+
+@use "../03_reset/input-type-file";
+
+@use "./_/NoBorderField" as *;
+@use "./_/apply-button-style" as *;
+@use "./_/InputStyle";
+
+%-file {
+    @extend %NoBorderField;
+
+    @if ua.$Gecko10to19 or ua.$OperaLte8 or quirks.$IE5X_ALWAYS_BORDER_BOX or ua.$IE6 or ua.$IE7 {
+        // border-box:
+        height      : #{size.$PARAGRAPH_LINE_HEIGHT_EM + size.$INPUT_BORDER_WIDTH * 2};
+        line-height : size.$PARAGRAPH_LINE_HEIGHT;
+    } @else if ua.$GeckoLte09 {
+        // content-box:
+        @if ua.$Gecko09 {
+            height  : size.$PARAGRAPH_LINE_HEIGHT;
+            // padding : 0 1em;
+        } @else {
+            // padding : 0;
+        }
+        padding     : 0;
+        line-height : size.$PARAGRAPH_LINE_HEIGHT;
+    } @else {
+        // content-box:
+        // height : 1em;
+        padding : math.div(size.$PARAGRAPH_LINE_HEIGHT_EM - 1em, 2) 0;
+    }
+}
+
+[type="file"] {
+    @if canuse.$ATTRIBUTE_SELECTOR {
+        @if ua.$IE7 {
+            @at-root input#{&} {
+                @extend %-file;
+            }
+        } @else {
+            @extend %-file;
+
+            @if ua.$Modern {
+                &::file-selector-button {
+                    // @extend %BorderField;
+                    @include apply-button-style(shadow);
+
+                    @include box-sizing(content-box);
+                    @include border-color-responsive-force(color.$Light_casual_fill);
+
+                    border-style      : solid;
+                    vertical-align    : middle;
+                    margin-inline-end : .5em;
+                }
+            }
+        }
+    }
+}

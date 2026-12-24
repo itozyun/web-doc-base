@@ -1,0 +1,18 @@
+/* [parts] input.btn
+ *
+ * 属性セレクタをサポートしない IE~6 のために、次の入力タイプには class=btn を付けること！
+ *
+ * input[type=submit].btn
+ * input[type=reset].btn
+ * input[type=button].btn
+------------------------------------------------------------------------------------- */
+@use "../01_var/options" as opt;
+@use "../01_var/canuse" as canuse;
+
+@use "./_/InputButtonStyle" as *;
+
+input.#{opt.$Prefix}btn {
+    @if canuse.$ATTRIBUTE_SELECTOR == false {
+        @extend %InputButtonStyle;
+    }
+}

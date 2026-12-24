@@ -14,6 +14,8 @@
 @use "../02_mixin/mq" as *;
 @use "../02_mixin/fill" as *;
 
+@use "../04_typography/svg";
+
 .#{common.$VECTOR_ICON__CLASSNAME} {
     @include web-font(common.$WEBFONT__FONT_NAME);
     font-style : normal;

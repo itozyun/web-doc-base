@@ -1,39 +1,34 @@
 /*  Reset <input type=submit button reset>
  *
- * <input type=*>                             <- %InputTextStyle <- %TextAreaStyle    <- %FormItemCommonStyle
- * <textarea>                                                    <- %TextAreaStyle    <- %FormItemCommonStyle
- * <input type=button>                                           <- %InputButtonStyle <- %FormItemCommonStyle
- * <input type=date>   <- %InputDateTimeStyle <- %InputTextStyle <- %TextAreaStyle    <- %FormItemCommonStyle
+ * <textarea>                                                    <- %TextFieldStyle + %BorderField
+ * <input type=text>                          <- %LineInputStyle <- %TextFieldStyle + %BorderField
+ * <input type=date>   <- %InputDateTimeStyle <- %LineInputStyle <- %TextFieldStyle + %BorderField
+ * <input type=button>                   <-(%InputButtonStyle)<- apply-button-style + %BorderField
+ * <input type=checkbox,file,image,radio,range>                                  <- %NoBorderField
  ------------------------------------------------------------------------------------- */
+@use "sass:math";
+
 @use "../../01_var/ua" as ua;
-@use "../../01_var/canuse" as canuse;
-@use "../../01_var/quirks" as quirks;
 @use "../../01_var/color" as color;
+@use "../../01_var/canuse" as canuse;
 
-@use "../../02_mixin/text-color" as *;
-@use "../../02_mixin/background-color" as *;
-@use "../../02_mixin/media" as *;
+@use "../../02_mixin/box-sizing" as *;
+@use "../../02_mixin/active-focus-pseudo-class" as *;
+@use "../../02_mixin/border-color" as *;
 
-@use "./FormItemCommonStyle" as *;
+@use "./BorderField" as *;
+@use "./apply-button-style" as *;
 @use "./InputStyle";
 
 %InputButtonStyle {
-    @if canuse.$ATTRIBUTE_SELECTOR {
-        @extend %FormItemCommonStyle;
+    @extend %BorderField;
 
-        @if quirks.$FORM_STYLING_LIMITED == false {
-            @if ua.$Modern {
-                @include text-color-responsive-force(color.$LIGHT_DEFAULT_TEXT);
-            }
+    @include apply-button-style(input);
 
-            // Gecko, IE8+, Opera 10+, WebKit
-            @include background-responsive(color.$Light_casual_fill);
-        } @else if quirks.$FORM_COLOR_UNSPECIFIED_FORCED_IN_HC {
-            // Opera 9-
-            // ハイコントラストモードでフォーム部品の色設定の無いプロパティにだけシステムカラーが適用されて、著しく視認性を損なうのを防ぐ
-            @include media-screen {
-                background : color.$Light_casual_fill;
-            }
+    @at-root input#{&} {
+        @if ua.$GeckoLte09 {
+            // @see InputStyle
+            @include box-sizing(content-box); /* Gecko ~0.9.9 */
         }
     }
 }

@@ -1,0 +1,27 @@
+/* [parts] .lineinput
+ *
+ * input[type=color].lineinput
+ * input[type=date].lineinput
+ * input[type=datetime-local].lineinput
+ * input[type=email].lineinput
+ * input[type=month].lineinput
+ * input[type=number].lineinput
+ * input[type=password].lineinput
+ * input[type=range].lineinput
+ * input[type=search].lineinput
+ * input[type=tel].lineinput
+ * input[type=text].lineinput
+ * input[type=time].lineinput
+ * input[type=url].lineinput
+ * input[type=week].lineinput
+------------------------------------------------------------------------------------- */
+@use "../01_var/options" as opt;
+@use "../01_var/canuse" as canuse;
+
+@use "./_/LineInputStyle" as *;
+
+.#{opt.$Prefix}lineinput {
+    @if canuse.$ATTRIBUTE_SELECTOR == false {
+        @extend %LineInputStyle;
+    }
+}

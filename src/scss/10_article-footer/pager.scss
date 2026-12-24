@@ -23,6 +23,7 @@
 @use "../02_mixin/active-focus-pseudo-class" as *;
 @use "../02_mixin/text-color" as *;
 @use "../02_mixin/border-color" as *;
+@use "../02_mixin/css-hack" as *;
 
 @use "../06_layout/_/multi-column" as *;
 
@@ -49,7 +50,9 @@ $_TRIANGULATE_PX_SIZE     : ua.$WinIELte6;
         @include box-sizing(border-box);
 
         span {
-            vertical-align : middle;
+            @if ua.$Modern == false {
+                // vertical-align : middle;
+            }
         }
     }
 
@@ -76,8 +79,14 @@ $_TRIANGULATE_PX_SIZE     : ua.$WinIELte6;
         @if ua.$IE5 {
             height : 1px;
         }
-        @if canuse.$OUTLINE and ua.$Modern { /* and ua.$GeckoLte19 */
-            @include inline-block; // ハイコントラストモード :foocus 時の outline の改善 firefox 149, Chrome 146 には不要
+        @if canuse.$OUTLINE {
+            @if ua.$Gecko19 {
+                @include css-hack(geckoGte180) {
+                    @include inline-block; // ハイコントラストモード :foocus 時の outline の改善 firefox 149, Chrome 146 には不要
+                };
+            } @else if ua.$Modern {
+                @include inline-block; // ハイコントラストモード :foocus 時の outline の改善 firefox 149, Chrome 146 には不要
+            }
         }
     }
 

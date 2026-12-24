@@ -131,7 +131,7 @@
                 @include mq(forced_colors_fallback){
                     & { filter : invert(1); }
                 }
-            } @else if ua.$IE8 or ua.$IE9 {
+            } @else if ua.$IE8to9 {
                 @include mq(forced_colors_fallback){
                     & {
                         top          : 1.2em;

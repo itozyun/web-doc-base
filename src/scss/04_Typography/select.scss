@@ -1,3 +1,16 @@
-/*  <select>
-------------------------------------------------------------------------------------- */
+/* styles for <select>
+ *
+ * <select>                                                                           %BorderField <- %FormItemCommonStyle
+ * <textarea>                                                    <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=text>                          <- %LineInputStyle <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=date>   <- %InputDateTimeStyle <- %LineInputStyle <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=button>                   <- %InputButtonStyle <- apply-button-style + %BorderField <- %FormItemCommonStyle
+ * <input type=checkbox,file,image,radio,range>                                  <- %NoBorderField <- %FormItemCommonStyle
+ ------------------------------------------------------------------------------------- */
 @use "../03_reset/select";
+
+@use "./_/BorderField" as *;
+
+select {
+    @extend %BorderField;
+}

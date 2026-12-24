@@ -1,0 +1,21 @@
+/*  Reset <input type=search>
+------------------------------------------------------------------------------------- */
+@use "../01_var/ua" as ua;
+
+@use "./_/InputTextResetter" as *;
+
+[type="search"] {
+    @extend %InputTextResetter;
+
+    @if ua.$Modern {
+   /* https://developer.mozilla.org/ja/docs/Learn_web_development/Extensions/Forms/Advanced_form_styling
+    *
+    * 検索入力欄において、値が null でない場合に現れる "x" 削除ボタンは、
+    * Edge と Chrome では入力欄がフォーカスを失うと消えますが、Safari では
+    * 表示されたままになります。 次のルールを使用することで、CSS により
+    * 除去することができます。
+    */  &:not(:focus, :active)::-webkit-search-cancel-button {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,7 @@
+/*  Reset <input type=email>
+------------------------------------------------------------------------------------- */
+@use "./_/InputTextResetter" as *;
+
+[type="email"] {
+    @extend %InputTextResetter;
+}

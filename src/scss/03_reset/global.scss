@@ -11,25 +11,33 @@
 
 /* (forced-colors:active) のフォールバックが出来ない場合も、フォーカスのアウトラインが消えないように無色で塗ります
     */
-@if canuse.$OUTLINE {
-    @if ua.$Modern or ua.$IE8to9 {
-        * {
+* {
+    @if canuse.$OUTLINE {
+        @if ua.$Modern or ua.$IE8to9 {
             @include active-focus-pseudo-class {
                 outline : 0;
             }
-        }
-    } @else {
-        * {
+        } @else {
             @include active-focus-pseudo-class {
-                outline : 0;
+                @if ua.$Gecko19 {
+                    -moz-outline : 0;
+                } @else {
+                    outline : 0;
+                }
                 /*  Forced colors
                 ------------------------------------------------------------------------------------- */
                 @include mq(forced_colors_fallback){
                     @if ua.$Gecko19 {
-                        outline : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH solid; // Gecko 1.8 transparent 不可
+                        -moz-outline : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH solid;
+                    } @else {
+                        outline : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH solid;
                     }
                 }
             }
+        }
+    } @else {
+        @if ua.$GeckoLte13 {
+            -moz-outline : 0; // 全ての Gecko から outline を消す TODO -moz-outline の下限は？
         }
     }
 }
@@ -75,7 +83,7 @@ body {
     }
 }
 body {
-    @if ua.$Opera8 or ua.$Opera7x {
+    @if ua.$OperaLte8 {
         padding : 0; /* Opera 7~8 */
     }
 }

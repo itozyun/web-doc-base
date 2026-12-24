@@ -1,0 +1,152 @@
+/* 
+ *
+ * <a href> <input type=submit> <input type=button> <input type=reset> <button> にボタン状スタイルを当てる
+------------------------------------------------------------------------------------- */
+/* # BOX MODEL
+ *
+ * @see InputStyle
+ *   [type=button] が border-box なのは、
+ *     * Gecko 1.0~1.9.0
+ *     * Opera ~8
+ *     - IE 5~5.5
+ *     - IE 6~7
+ *
+ *  (!) IE ~7 は box-sizing を変更できないので、6~7 だけ <a class=btn> に [type=button] 用のプロパティを共有できない
+ *
+------------------------------------------------------------------------------------- */
+@use "sass:math";
+
+@use "../../01_var/ua" as ua;
+@use "../../01_var/size" as size;
+@use "../../01_var/quirks" as quirks;
+@use "../../01_var/canuse" as canuse;
+@use "../../01_var/color" as color;
+
+@use "../../02_mixin/active-focus-pseudo-class" as *;
+@use "../../02_mixin/inline-block" as *;
+@use "../../02_mixin/border-color" as *;
+@use "../../02_mixin/text-color" as *;
+@use "../../02_mixin/background-color" as *;
+@use "../../02_mixin/media" as *;
+@use "../../02_mixin/box-sizing" as *;
+
+@mixin apply-button-style($tagname) {
+    // 次のプロパティが [type=submit] に設定されていると
+    // Windows Opera 7.2 ハイコントラストモードでフォーカス時にクラッシュするプロパティ
+    //   1. display: inline-block;
+    //   2. line-height;
+    //   3. vertical-align: top;
+    $skip: ua.$Opera72 and $tagname == input;
+
+    @if ua.$Gecko10to19 or ua.$OperaLte8 or quirks.$IE5X_ALWAYS_BORDER_BOX or
+        $tagname != a and (ua.$IE6 or ua.$IE7) {
+        // border-box:
+        height : #{size.$PARAGRAPH_LINE_HEIGHT_EM + size.$INPUT_BORDER_WIDTH * 2};
+
+        @if ua.$IE5 or ua.$IE55 {
+            padding : .3em 1em #{size.$PARAGRAPH_LINE_HEIGHT_EM - 1.3em};
+            @if $tagname != input {
+                line-height : 1; // <input> には、InputStyle で設定済
+            }
+        } @else if ua.$IE6 or ua.$IE7 {
+            padding : .25em 1em #{size.$PARAGRAPH_LINE_HEIGHT_EM - 1.25em};
+            @if $tagname != input {
+                line-height : 1; // <input> には、InputStyle で設定済
+            }
+        } @else if ua.$Gecko10to19 {
+            @if $tagname != input {
+                line-height : 1; // <input> には、InputStyle で設定済
+            }
+            padding : math.div(size.$PARAGRAPH_LINE_HEIGHT_EM - 1em, 2) 1em;
+        } @else {
+            @if $skip == false {
+                line-height : size.$PARAGRAPH_LINE_HEIGHT; // 2. Opera 7.2 ハイコントラストモードでフォーカス時にクラッシュする
+            }
+            @if ua.$Opera7x {
+                padding : 0;
+            } @else {
+                padding : 0 1em;
+            }
+        }
+    } @else if ua.$GeckoLte09 {
+        // content-box:
+        @if ua.$Gecko09 {
+            height  : size.$PARAGRAPH_LINE_HEIGHT;
+            padding : 0 1em;
+        } @else {
+            padding : 0;
+        }
+        line-height : size.$PARAGRAPH_LINE_HEIGHT;
+    } @else {
+        // content-box:
+        height : 1em;
+        @if $tagname != input {
+            line-height : 1; // <input> には、InputStyle で設定済
+        }
+        @if ua.$IE6 or ua.$IE7 { // <a class=btn>
+            padding : .25em 1em #{size.$PARAGRAPH_LINE_HEIGHT_EM - 1.25em};
+        } @else {
+            padding : math.div(size.$PARAGRAPH_LINE_HEIGHT_EM - 1em, 2) 1em;
+        }
+    }
+
+    @if ua.$IE7 == false or $tagname != button {
+        white-space : pre;
+    }
+
+    @if ua.$Opera72 == false { // Opera 7.23 でだけ、ボタンの上が欠ける、7.20 では発生しない
+        /* http://tacamy.hatenablog.com/entry/2014/02/19/141948 */
+        overflow : hidden;
+    }
+    @if ua.$Modern or ua.$IE8to9 or ua.$IE7 or ua.$IE6 {
+        // https://developer.mozilla.org/en-US/docs/Web/CSS/text-overflow#browser_compatibility
+        text-overflow : ellipsis; // Firefox 7+, ie 6+, Opera 11+, Safari 1.3+, Chrome 1
+    };
+
+    @if ua.$Modern or ua.$IE9 {
+        /* IE 9~11 で 日本語を含むボタンと、英字のみで高さが揃わない。 */
+        vertical-align : top; // 3. Opera 7.2 ハイコントラストモードでフォーカス時にクラッシュする
+    }
+
+    @if quirks.$FORM_STYLING_LIMITED == false {
+        @if ua.$Modern {
+            @include text-color-responsive-force(color.$LIGHT_DEFAULT_TEXT);
+        }
+    }
+    @if quirks.$FORM_STYLING_LIMITED == false or
+        quirks.$FORM_COLOR_UNSPECIFIED_FORCED_IN_HC { /* Opera 9-
+        * ハイコントラストモードでフォーム部品の色設定の無いプロパティにだけ
+        * システムカラーが適用されて、著しく視認性を損なうのを防ぐ
+        */
+        @include background-responsive(color.$Light_casual_fill);
+    }
+
+    &:hover {
+        @if $tagname != a and canuse.$HOVER_PSEUDO_CLASS and ua.$OperaLte9 == false {
+            text-decoration : underline;
+        }
+    }
+
+    @if $tagname != shadow {
+        @include active-focus-pseudo-class {
+            @if canuse.$OUTLINE {
+                @if ua.$Gecko19 {
+                    -moz-outline : 0;
+                } @else {
+                    outline : 0;
+                }
+            }
+            @if ua.$Gecko19 == false {
+                border-style : dotted; // Gecko 1.8 で塗りが汚い
+            }
+
+            @if $tagname != a {
+                @include border-color-responsive(color.$Light_fill !important, noprint);
+                background : color.$Light_accent;
+                color      : #fff;
+            } @else {
+                @include border-color-responsive(color.$Light_fill, noprint);
+            }
+        }
+    }
+}

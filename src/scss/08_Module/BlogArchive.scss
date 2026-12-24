@@ -30,7 +30,7 @@
 
     a {
         border-width : 0 0 1px;
-        @if ua.$LegacyOperaOrGecko == false and canuse.$DISPLAY_INLINE_BLOCK {
+        @if ua.$LegacyOperaOrGecko == false and canuse.$DISPLAY_INLINE_BLOCK { // TODO ua.$LegacyOperaOrGecko == false 不要？
             @include inline-block;
             margin : 0 0 1em;
         } @else {

@@ -1,15 +1,18 @@
-/* <textarea>
-------------------------------------------------------------------------------------- */
-@use "../02_mixin/font-family-japanese" as *;
-
+/* styles for <textarea>
+ *
+ * <select>                                                                           %BorderField <- %FormItemCommonStyle
+ * <textarea>                                                    <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=text>                          <- %LineInputStyle <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=date>   <- %InputDateTimeStyle <- %LineInputStyle <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=button>                   <- %InputButtonStyle <- apply-button-style + %BorderField <- %FormItemCommonStyle
+ * <input type=checkbox,file,image,radio,range>                                  <- %NoBorderField <- %FormItemCommonStyle
+ ------------------------------------------------------------------------------------- */
 @use "../03_reset/textarea";
 
-@use "./_/TextAreaStyle" as *;
-@use "./_/form-item-padding" as *;
+@use "./_/TextFieldStyle" as *;
+@use "./_/BorderField" as *;
 
 textarea {
-    @extend %UDFontFamily;
-    @extend %TextAreaStyle;
-
-    @include form-item-padding;
+    @extend %TextFieldStyle;
+    @extend %BorderField;
 }

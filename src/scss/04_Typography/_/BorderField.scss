@@ -1,0 +1,61 @@
+/* styles for <input>, <select>, <textarea>
+ *
+ * <input>    <-(%FormItemCommonStyle)
+ * <textarea> <-(%FormItemCommonStyle)
+ * <select>   <-(%FormItemCommonStyle)
+ * <button>   <-(%FormItemCommonStyle)
+ *
+ * <textarea>                                                    <- %TextFieldStyle +(%BorderField)
+ * <input type=text>                          <- %LineInputStyle <- %TextFieldStyle +(%BorderField)
+ * <input type=date>   <- %InputDateTimeStyle <- %LineInputStyle <- %TextFieldStyle +(%BorderField)
+ * <input type=button>                   <- %InputButtonStyle <- apply-button-style +(%BorderField)
+ * <input type=checkbox,file,image,radio,range>                                  <- %NoBorderField
+ ------------------------------------------------------------------------------------- */
+
+@use "../../01_var/ua" as ua;
+@use "../../01_var/size" as size;
+@use "../../01_var/color" as color;
+@use "../../01_var/quirks" as quirks;
+
+@use "../../02_mixin/mq" as *;
+@use "../../02_mixin/active-focus-pseudo-class" as *;
+@use "../../02_mixin/border-color" as *;
+
+@use "./FormItemCommonStyle" as *;
+
+%BorderField {
+    @extend %FormItemCommonStyle;
+
+    @if ua.$Opera70 { // このコードは元は Search にあった
+        border-width : 0; // 7.2~ のネイティブの枠線を border-style:solid で上書きし、height を設定するとマウスホバーで要素のサイズが変化するようになる!
+        outline      : color.$Light_casual_fill solid size.$INPUT_BORDER_WIDTH; // 7.0 では枠線を outline で書くことができる
+    } @else if ua.$Opera72 == false { // Opera 7.2 は除外
+        border-width : size.$INPUT_BORDER_WIDTH;
+        @if quirks.$FORM_STYLING_LIMITED == false {
+            @include border-color-responsive(color.$Light_casual_fill); // ButtonFace の色の変更が出来ない場合、システムカラーを使用
+        }
+    }
+
+    &:hover {
+        @if ua.$IE7 {
+            border-color : color.$Light_accent; // IE7, form :focus が使えない代わり
+        }
+    }
+    &:focus {
+        /* @if ua.$Opera7x {
+            color : color.$Light_accent;
+            @if ua.$Opera70 {
+                border-color : color.$Light_accent;
+            }
+        } */
+    }
+
+    @include active-focus-pseudo-class {
+        @include border-color-responsive(color.$Light_accent, noprint);
+    /*  Forced colors
+    ------------------------------------------------------------------------------------- */
+        @include mq(forced_colors_native_or_fallback){
+            border-style : dotted;
+        }
+    }
+}

@@ -3,13 +3,17 @@
 @use "../01_var/canuse" as canuse;
 
 @use "../02_mixin/mq" as *;
+@use "../02_mixin/css-hack" as *;
 @use "../02_mixin/rgb-to-hex-color" as *;
 
-@use "./_/InputTextStyle" as *;
+@use"../03_reset/input-type-number";
+
+@use "./_/LineInputStyle" as *;
+@use "./line-input"; // 属性セレクタ非対応用のフォールバック
 
 [type="number"] {
     @if canuse.$ATTRIBUTE_SELECTOR {
-        @extend %InputTextStyle;
+        @extend %LineInputStyle;
 
         @if ua.$Modern {
             &:focus-visible {
@@ -25,7 +29,7 @@
                     filter: invert(1);
                 }
 
-                @-moz-document url-prefix() {
+                @include css-hack(geckoGte180) { // firefox 限定
                     &::placeholder {
                         color : rgb-to-hex-color(color.invert(color.$Dark_casual_text, 100%));
                     }

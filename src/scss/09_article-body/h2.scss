@@ -36,7 +36,7 @@
         }
         @if canuse.$CSS_GENERATED_BLOCK {
             &:after {
-                @if ua.$Opera7x or ua.$Opera8 {
+                @if ua.$OperaLte8 {
                     width : 0;      /* for Opera 7-8 */
                 } @else {
                     display : none; /* for iOS4 content:none では消えない */

@@ -1,18 +1,20 @@
-/* styles for <input type=datetime-local date>
+/* styles for <input type=datetime-local date month week time>
  *
- * <input type=*>                             <- %InputTextStyle <- %TextAreaStyle    <- %FormItemCommonStyle
- * <textarea>                                                    <- %TextAreaStyle    <- %FormItemCommonStyle
- * <input type=button>                                           <- %InputButtonStyle <- %FormItemCommonStyle
- * <input type=date>   <- %InputDateTimeStyle <- %InputTextStyle <- %TextAreaStyle    <- %FormItemCommonStyle
+ * <textarea>                                                    <- %TextFieldStyle + %BorderField
+ * <input type=text>                          <- %LineInputStyle <- %TextFieldStyle + %BorderField
+ * <input type=date>   <-(%InputDateTimeStyle)<- %LineInputStyle <- %TextFieldStyle + %BorderField
+ * <input type=button>                   <- %InputButtonStyle <- apply-button-style + %BorderField
+ * <input type=checkbox,file,image,radio,range>                                  <- %NoBorderField
  ------------------------------------------------------------------------------------- */
 @use "../../01_var/ua" as ua;
 
 @use "../../02_mixin/mq" as *;
 
-@use "./InputTextStyle" as *;
+@use "./LineInputStyle" as *;
+@use "../line-input"; // 属性セレクタ非対応用のフォールバック
 
 %InputDateTimeStyle {
-    @extend %InputTextStyle;
+    @extend %LineInputStyle;
 
     @include mq(dark) {
         @if ua.$Modern {

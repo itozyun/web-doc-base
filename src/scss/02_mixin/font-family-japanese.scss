@@ -12,6 +12,9 @@
 //  「font-familyを調べまわった結果のまとめ」
 //    https://www.bugbugnow.net/2020/02/font-family.html
 
+//  「やめよう、CSSのシステムデフォルトフォント指定」
+//    https://chienomi.org/articles/technology/201910-web-font-settings.html
+
 /* (1) Chrome 58 では "Yu Gothic Medium" を認識しないバグの回避
  *      「読みやすいフォントの CSS 設定例」より
  *         https://murashun.jp/article/design/css-font-readability.html
@@ -50,8 +53,16 @@
  *          https://neos21.github.io/poc-ios-safari-web/apple-system-fonts-1.html
  *
  * (10) Emoji fonts
- *       「bootstrap > 」
+ *       「bootstrap > Reboot > Native font stack」
  *          https://getbootstrap.com/docs/4.0/content/reboot/#native-font-stack
+ *
+ * (11) Mac + Gecko 1.4 で、機種依存文字「①、②、㈱、㈲、ⅱ」などが文字化けする。原因は「ヒラギノ明朝　Pro W3」で「平成明朝」にする。
+ *       「Mac版Netscape7.0.2→7.1 退化？の謎を究明する（文字化けの原因）」
+ *          https://web.archive.org/web/20090831082302/http://shimax.cocolog-nifty.com/search/2005/06/macnetscape7027_b4af.html
+ *
+ * (12) system フォントと游ゴシックは使わない
+ *
+ * (13) 連続するダッシュ「――」を美しく表示するために、教科書体を「美しいゴシック英字」より先にする
  */
 
 @use "../01_var/ua" as ua;
@@ -60,28 +71,27 @@
 
 @if ua.$Modern {
     // (1)
-    @font-face {
+    /* @font-face {
         font-family : "YuGothic M";
         src         : local("Yu Gothic Medium"),
                       local("Yu Gothic");
         font-weight : 500;
-    }
+    } */
 }
 
 %UDFontFamily {
     @if ua.$Modern {
         font-family :
-            -apple-system, BlinkMacSystemFont,
-            ".SFNSDisplay-Regular", 
-            "Avenir Next", Avenir, "Open Sans",
-            "Helvetica Neue", Helvetica, Arial, Verdana,
-            Roboto, 
-            "UD Digi Kyokasho NP-R", YuKyokasho, 
-            "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック", "Yu Gothic", "游ゴシック体" , YuGothic, 
-            "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+            // -apple-system, BlinkMacSystemFont, ".SFNSDisplay-Regular", // (12), (9)
+            "UD Digi Kyokasho NP-R", YuKyokasho, // (8) (13)
+            "Avenir Next", Avenir, Roboto, "Open Sans",  // モダンな美しいゴシック英字
+            "Helvetica Neue", Helvetica, Verdana, Arial, // レガシーな美しいゴシック英字
+            // "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック", "Yu Gothic", "游ゴシック体" , YuGothic, // (12)
             "メイリオ", Meiryo,
+            "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+            "平成角ゴシック", "Heisei Kaku Gothic", // (11)
             "ＭＳ Ｐゴシック", "MS PGothic", "M+ 1p",
-            "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" 
+            "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "Noto Emoji",
             sans-serif;
 
         @include css-hack(onlyFirefoxOS22) {
@@ -89,38 +99,43 @@
         }
         @include css-hack(onlySafari) {
             font-family :
-                -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Open Sans",
-                "Helvetica Neue",  Verdana,
-                Roboto, 
-                "UD Digi Kyokasho NP-R", YuKyokasho, 
-                "游ゴシック体", YuGothic, "YuGothic M", 
-                "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+                // -apple-system, BlinkMacSystemFont, ".SFNSDisplay-Regular", // (12), (9)
+                "UD Digi Kyokasho NP-R", YuKyokasho, // (8) (13)
+                "Avenir Next", Avenir, Roboto, "Open Sans",  // モダンな美しいゴシック英字
+                /* "Helvetica Neue", Helvetica, */ Verdana, /* Arial */ // (3) // レガシーな美しいゴシック英字
+                // "YuGothic M", /* (1) */ "游ゴシック体", YuGothic, // (12)
                 "メイリオ", Meiryo,
-                "ＭＳ Ｐゴシック", "MS PGothic", "M+ 1p", sans-serif;
+                "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+                "平成角ゴシック", "Heisei Kaku Gothic", // (11)
+                "ＭＳ Ｐゴシック", "MS PGothic", "M+ 1p",
+                "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "Noto Emoji",
+                sans-serif;
         }
         @include css-hack(onlyIE10To11){
-            font-family : Verdana, Arial, "UD Digi Kyokasho NP-R", Meiryo, sans-serif; // (4)
+            font-family : "UD Digi Kyokasho NP-R",
+                          Meiryo, // (4)
+                          Verdana, Arial, 
+                          "Segoe UI Emoji", "Segoe UI Symbol",
+                          sans-serif;
         }
     } @else if ua.$LegacyOperaOrGecko or ua.$MacIE5 {
         font-family :
-            -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Open Sans",
-            "Helvetica Neue", Helvetica, Arial, Verdana,
-            // Roboto,
+            // -apple-system, BlinkMacSystemFont, ".SFNSDisplay-Regular", // (12), (9)
             // "UD Digi Kyokasho NP-R", "YuKyokasho", // (8)
-            // "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック", "Yu Gothic", "游ゴシック体" , YuGothic, // (1)
-            "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+            "Avenir Next", Avenir, "Open Sans",
+            "Helvetica Neue", Helvetica, Verdana, Arial,
+            // Roboto,
+            // "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック", "Yu Gothic", "游ゴシック体" , YuGothic, // (12)
             "メイリオ", Meiryo,
-            "ＭＳ Ｐゴシック", "MS PGothic", "M+ 1p", sans-serif;
+            "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+            "平成角ゴシック", "Heisei Kaku Gothic", // (11)
+            "ＭＳ Ｐゴシック", "MS PGothic", "M+ 1p",
+            sans-serif;
     } @else if ua.$IE9 {
         font-family : Verdana, Arial, "UD Digi Kyokasho NP-R", Meiryo, sans-serif;
-
-        %SerifFontFamily {
-            font-family   : /* "BIZ UD明朝", "BIZ UDMincho", */
-                            "游明朝", YuMincho, "HG明朝E", "ＭＳ Ｐ明朝", "ＭＳ 明朝", serif;
-            -ms-transform : rotate(.03deg); // (5)
-            font-weight   : 700;
-        }
-    } @else if ua.$IE7 or ua.$IE8 {
+    } @else if ua.$IE8 {
+        font-family : Arial, Meiryo, "MS PGothic", sans-serif;
+    } @else if ua.$IE7 {
         font-family : Arial, Meiryo, "MS PGothic", sans-serif;
     } @else if ua.$WinIELte6 {
         font-family : Arial, "MS PGothic", sans-serif;
@@ -130,8 +145,12 @@
 %SerifFontFamily {
     @if ua.$Modern {
         font-family :
-            /* "BIZ UD明朝", "BIZ UDMincho", */
-            "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "HG明朝E", "ＭＳ Ｐ明朝", "ＭＳ 明朝", serif;
+            // "BIZ UDPMincho",
+            "游明朝", YuMincho,
+            "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN",
+            "HG明朝B", /* MS office */ "ＭＳ Ｐ明朝", "ＭＳ 明朝",
+            "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "Noto Emoji",
+            serif;
 
         @include css-hack(onlyIE10To11){
             & {
@@ -139,35 +158,72 @@
                 font-weight : 700;
             }
         }
-    } @else if ua.$LegacyOperaOrGecko or ua.$MacIE5 {
-         
+    } @else if ua.$LegacyOperaOrGecko {
+        font-family :
+            /* "BIZ UD明朝", "BIZ UDMincho", */
+            // "游明朝", YuMincho,
+            "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "平成明朝", // (11)
+            "HG明朝B", /* MS office */ "ＭＳ Ｐ明朝", "ＭＳ 明朝",
+            serif;
+    } @else if ua.$MacIE5 {
+        font-family :
+            "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "平成明朝", // (11)
+            "HG明朝B", /* MS office */
+            serif;
     } @else if ua.$IE9 {
         font-family   : /* "BIZ UD明朝", "BIZ UDMincho", */
-                        "游明朝", YuMincho, "HG明朝E", "ＭＳ Ｐ明朝", "ＭＳ 明朝", serif;
+                        // "游明朝", YuMincho,
+                        "HG明朝B", /* MS office */ "ＭＳ Ｐ明朝", "ＭＳ 明朝",
+                        serif;
         -ms-transform : rotate(.03deg); // (5)
         font-weight   : 700;
-    } @else if ua.$IE7 or ua.$IE8 {
-
-    } @else if ua.$WinIELte6 {
-
+    } @else if ua.$IE8 {
+        font-family : "ＭＳ Ｐ明朝", "ＭＳ 明朝", serif;
+    } @else if ua.$WinIELte7 {
+        font-family   : "ＭＳ Ｐ明朝", "ＭＳ 明朝", serif;
     }
 }
 
 /*  IT
 ------------------------------------------------------------------------------------- */
 %CodingFontFamily {
-    @if ua.$IE7 or ua.$IE8 or ua.$IE9 or ua.$NotIE or ua.$MacIE5 {
+    @if ua.$Modern {
         font-family : // (6), (7) 注意事項
-            SFMono-Regular,
-            /* 'Liberation Mono',           Windows 10 で美しくない, Consolas の方が良い(itozyun)*/
-            /* Menlo,                       Mac OS X 10.6(2009年) */
+            SFMono-Regular,              /* Apple (2019年) */
+            Menlo,                       /* Mac OS X 10.6(2009年) */
             Consolas,                    /* Windows Vista(2006年) */
-            /* Monaco,                      MacOS 9 */
-            /* "Hiragino Kaku Gothic ProN", 和文コメント用：Mac OS X 10.5(2006年) */
+            Monaco,                      /* MacOS 9 */
+            'Courier New', Courier,
+            "Hiragino Kaku Gothic ProN", /* 和文コメント用：Mac OS X 10.5(2006年) */
+            /* 'Liberation Mono',           Windows 10 で美しくない, Consolas の方が良い(itozyun) */
             Meiryo,                      /* 和文コメント用：Windows Vista(2006年) */
-            /* 'Courier New', Courier, */
+            "Osaka-等幅", "Osaka-Mono",
+            "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "Noto Emoji",
             monospace;
-    } @else {
-        font-family : 'Courier New', monospace;
+    } @else if ua.$LegacyOperaOrGecko {
+        font-family : // (6), (7) 注意事項
+            Consolas,                    /* Windows Vista(2006年) */
+            Monaco,                      /* MacOS 9 */
+            'Courier New', Courier,
+            "Hiragino Kaku Gothic ProN", /* 和文コメント用：Mac OS X 10.5(2006年) */
+            /* 'Liberation Mono',           Windows 10 で美しくない, Consolas の方が良い(itozyun) */
+            Meiryo,                      /* 和文コメント用：Windows Vista(2006年) */
+            "Osaka-等幅", "Osaka-Mono",
+            monospace;
+    } @else if ua.$MacIE5 {
+        font-family : // (6), (7) 注意事項
+            Monaco,                      /* MacOS 9 */
+            "Hiragino Kaku Gothic ProN", /* 和文コメント用：Mac OS X 10.5(2006年) */
+            /* 'Liberation Mono',           Windows 10 で美しくない, Consolas の方が良い(itozyun) */
+            "Osaka-等幅", "Osaka-Mono",
+            monospace;
+    } @else if ua.$IE7 or ua.$IE8to9 {
+        font-family : // (6), (7) 注意事項
+            Consolas,                    /* Windows Vista(2006年) */
+            'Courier New', Courier,
+            Meiryo,                      /* 和文コメント用：Windows Vista(2006年) */
+            monospace;
+    } @else { // IE5~6
+        font-family : 'Courier New', Courier, monospace;
     }
 }

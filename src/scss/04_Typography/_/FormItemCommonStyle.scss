@@ -1,27 +1,50 @@
-/* styles for <input type=text | url | search | password | email>
+/* styles for <input>, <select>, <textarea>
  *
- * <input type=*>                             <- %InputTextStyle <- %TextAreaStyle    <- %FormItemCommonStyle
- * <textarea>                                                    <- %TextAreaStyle    <- %FormItemCommonStyle
- * <input type=button>                                           <- %InputButtonStyle <- %FormItemCommonStyle
- * <input type=date>   <- %InputDateTimeStyle <- %InputTextStyle <- %TextAreaStyle    <- %FormItemCommonStyle
+ * <input>    <-(%FormItemCommonStyle)
+ * <textarea> <-(%FormItemCommonStyle)
+ * <select>   <-(%FormItemCommonStyle)
+ * <button>   <-(%FormItemCommonStyle)
+ *
+ * <textarea>                                                    <- %TextFieldStyle + %BorderField
+ * <input type=text>                          <- %LineInputStyle <- %TextFieldStyle + %BorderField
+ * <input type=date>   <- %InputDateTimeStyle <- %LineInputStyle <- %TextFieldStyle + %BorderField
+ * <input type=button>                   <- %InputButtonStyle <- apply-button-style + %BorderField
+ * <input type=checkbox,file,image,radio,range>                                  <- %NoBorderField
  ------------------------------------------------------------------------------------- */
+@use "sass:math";
 
 @use "../../01_var/ua" as ua;
 @use "../../01_var/size" as size;
 @use "../../01_var/color" as color;
 @use "../../01_var/quirks" as quirks;
+@use "../../01_var/canuse" as canuse;
+
+@use "../../02_mixin/mq" as *;
+@use "../../02_mixin/active-focus-pseudo-class" as *;
+@use "../../02_mixin/text-color" as *;
+@use "../../02_mixin/border-color" as *;
+@use "../../02_mixin/css-hack" as *;
 
 %FormItemCommonStyle {
-    @if ua.$Opera72 == false {
-        border-width : size.$INPUT_BORDER_WIDTH;
-        @if quirks.$FORM_STYLING_LIMITED == false {
-            border-color : color.$Light_casual_fill; // ButtonFace の色の変更が出来ない場合、システムカラーを使用, Opera 7.2 は除外
+    @if canuse.$OUTLINE_OFFSET {
+        @if ua.$Gecko19 {
+            @include css-hack(geckoGte180) {
+                margin : 0 size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2 size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2 0; // outline-offset + outline-width
+            };
+        } @else {
+            margin : 0 size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2 size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2 0; // outline-offset + outline-width
         }
+    } @else if ua.$IE8to9 {
+        margin : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH // フォーカスの上線が消える
+                 size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2
+                 size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2 0; // outline-offset + outline-width
+    } @else {
+        margin : 0 size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2 size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2 0; // outline-offset + outline-width
     }
 
-    &:hover {
-        @if ua.$IE7 {
-            border-color : color.$Light_accent; // IE7, form :focus が使えない代わり
+    &:invalid {
+        @if ua.$Modern {
+            color : color.$WARN;
         }
     }
 }

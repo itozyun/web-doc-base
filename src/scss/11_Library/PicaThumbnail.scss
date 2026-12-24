@@ -22,7 +22,11 @@ $_FOCUS_BORDER_DRAW_AT_LINK_ELEMENT : canuse.$BOX_SIZING == false and quirks.$IE
         @if canuse.$OUTLINE {
             .#{opt.$Prefix + common.$PICA_THUMBNAIL__CLASSNAME_TARGET} {
                 @include active-focus-pseudo-class {
-                    outline : 0;
+                    @if ua.$Gecko19 {
+                        -moz-outline : 0;
+                    } @else {
+                        outline : 0;
+                    }
                 }
             }
         }

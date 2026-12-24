@@ -1,5 +1,7 @@
 @use "../01_var/canuse" as canuse;
 
+@use "../03_reset/input-type-datetime-local";
+
 @use "./_/InputDateTimeStyle" as *;
 
 [type="datetime-local"] {

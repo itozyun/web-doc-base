@@ -10,17 +10,17 @@
     // a:active を実装するがそのふるまいは a:focus
     $ACTIVE_ACTS_AS_FOCUS        : ua.$WinIELte7;
     // Gecko ~1.7, :focus のスタイルが :active にも適用される.
-    $FOCUS_STYLES_LEAK_TO_ACTIVE : ua.$GeckoLte09 or ua.$Gecko12 or ua.$Gecko13;
+    $FOCUS_STYLES_LEAK_TO_ACTIVE : ua.$GeckoLte13;
 
 // :focus
     // Opera 8~9.0, The :focus color cannot be changed from the system color.
     $FOCUS_COLOR_SYSTEM_FIXED      : ua.$Opera8 or ua.$Opera9;
     // :focus 要素のテキストカラーの変更が出来ない
-    $UNCHANGEABLE_TEXT_COLOR_FOCUS : ua.$GeckoLte09 or ua.$Gecko12;
+    $UNCHANGEABLE_TEXT_COLOR_FOCUS : ua.$GeckoLte12;
 
 // etc
     $FORM_STYLING_LIMITED    : ua.$OperaLte9 or ua.$WinIELte7;
-    $BORDER_PARSER_BUG_OPERA : ua.$Opera7x or ua.$Opera8;
+    $BORDER_PARSER_BUG_OPERA : ua.$OperaLte8;
     $IE5X_ALWAYS_BORDER_BOX  : ua.$IE5 or ua.$IE55;
     $INVALID_LINEHEIGHT      : ua.$IE5;
 

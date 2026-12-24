@@ -1,4 +1,5 @@
-/*  input[type=?] 共通
+/* [Reset] InputResetter
+ *
 ------------------------------------------------------------------------------------- */
 @use "../../01_var/ua" as ua;
 
@@ -10,17 +11,15 @@
 input {
     @include reset-outline;
 
-    font-size : 1em;
-
-    @if ua.$GeckoLte19 {
-        @include box-sizing(border-box);
-    }
+    font-family : inherit;
+    font-size   : 1em;
 
     @if ua.$Modern {
         @include border-radius(0);
 
-        -webkit-appearance    : none;
-                appearance    : none;
+        &:invalid {
+            box-shadow : none; /* firefox45 */
+        }
     }
     @if ua.$NotIE {
         margin : 0;

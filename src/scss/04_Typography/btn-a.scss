@@ -1,0 +1,86 @@
+/* [parts] a.btn
+ *
+ * @see InputStyle
+ *   [type=button] が border-box なのは、
+ *     * Gecko 1.0~1.9.0
+ *     * Opera ~9
+ *     - IE 5~5.5
+ *     - IE 6~7
+ *
+ *  (!) IE ~7 は box-sizing を変更できないので、6~7 だけ [type=button] 用のプロパティを共有できない
+ *
+------------------------------------------------------------------------------------- */
+@use "../01_var/ua" as ua;
+@use "../01_var/size" as size;
+@use "../01_var/color" as color;
+@use "../01_var/quirks" as quirks;
+@use "../01_var/canuse" as canuse;
+@use "../01_var/options" as opt;
+
+@use "../02_mixin/mq" as *;
+@use "../02_mixin/box-sizing" as *;
+@use "../02_mixin/inline-block" as *;
+@use "../02_mixin/_/responsive-color" as *;
+@use "../02_mixin/text-color" as *;
+@use "../02_mixin/border-color" as *;
+@use "../02_mixin/background-color" as *;
+
+@use "./a";
+
+@use "./_/apply-button-style" as *;
+@use "./_/apply-button-colors" as *;
+
+a.#{opt.$Prefix}btn {
+    @include apply-button-style(a);
+    @include inline-block;
+    // ボックスモデルを <input type=submit> に揃える
+    @if ua.$Gecko10to19 or ua.$OperaLte9 {
+        @include box-sizing(border-box);
+    }
+
+    border-width : size.$INPUT_BORDER_WIDTH;
+    cursor       : pointer;
+    text-align   : center;
+
+    @if ua.$IE8 {
+        vertical-align : middle;
+    }
+
+    &:link, &:visited {
+        @if ua.$WinIELte7 {
+            @include border-color-responsive-force(color.$Light_casual_fill);
+            @include text-color-responsive-force(color.$Light_text);
+            background : ButtonFace;
+        }
+        text-decoration : none;
+        @if canuse.$LIMITED_HOVER_PSEUDO_CLASS or canuse.$HOVER_PSEUDO_CLASS {
+            &:hover {
+                @include text-color-responsive-force(color.$Light_text, noprint);
+                @include border-color-responsive-force(color.$Light_casual_fill, noprint);
+                text-decoration : underline;
+            }
+        }
+    }
+    &:visited {
+        @include text-color-responsive-force(color.$Light_text);
+    }
+    @at-root #{opt.$Prefix}btn {
+        &:link {
+            @include text-color-responsive-force(color.$Light_text);
+        }
+        @if opt.$UseDarkRibbon {
+            .#{opt.$Prefix}ribbon & {
+                &:link, &:visited {
+                    @include text-color-screen-print(color.$Ribbon_text, color.$Print_text);
+                    @if canuse.$LIMITED_HOVER_PSEUDO_CLASS or canuse.$HOVER_PSEUDO_CLASS {
+                        // :hover 系は印刷メディアの指定がない
+                        &:hover {
+                            color        : color.$Ribbon_text;
+                            border-color : color.$Ribbon_casual_fill;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

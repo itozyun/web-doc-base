@@ -1,0 +1,7 @@
+/*  Reset <input type=text>
+------------------------------------------------------------------------------------- */
+@use "./_/InputTextResetter" as *;
+
+[type="text"] {
+    @extend %InputTextResetter;
+}

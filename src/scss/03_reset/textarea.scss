@@ -10,9 +10,10 @@
 textarea {
     @include reset-outline;
 
-    font-size : 1em;
-    overflow  : auto;
-    margin    : 0;
+    font-size   : 1em;
+    font-family : inherit;
+    overflow    : auto;
+    // margin      : 0;
 
     @if ua.$Modern {
         resize           : vertical;

@@ -8,8 +8,8 @@
 @use "../01_var/options" as opt;
 @use "../01_var/color" as color;
 
-@use "../07_parts/_/ButtonBase" as *;
-@use "../07_parts/_/apply-button-colors" as *;
+@use "../04_typography/_/apply-button-style" as *;
+@use "../04_typography/_/apply-button-colors" as *;
 @use "../02_mixin/mq" as *;
 
 @use "./_/stackable-module" as *;
@@ -21,7 +21,7 @@
         color : color.$Ribbon_fill; /* , を消す */
     }
         a {
-            @extend %ButtonBase;
+            @include apply-button-style(a);
             margin : 0 0 0.5em;
         }
         .atom {

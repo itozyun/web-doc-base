@@ -1,5 +1,7 @@
 @use "../01_var/ua" as ua;
 
+@use "../02_mixin/css-hack" as *;
+
 @use "./mq" as *;
 @use "./media" as *;
 /**
@@ -57,13 +59,13 @@ https://developer.mozilla.org/ja/docs/Web/CSS/break-after
 }
 
 @mixin word-break($enum) {
-    @if ua.$IE5 or ua.$IE55 or ua.$IE6 or ua.$IE7 or ua.$IE8 or ua.$IE9 or ua.$Modern {
+    @if ua.$IE5 or ua.$IE55 or ua.$IE6 or ua.$IE7 or ua.$IE8to9 or ua.$Modern {
         word-break : $enum;
     }
 }
 
 @mixin word-wrap($enum) {
-    @if ua.$IE55 or ua.$IE6 or ua.$IE7 or ua.$IE8 or ua.$IE9 or ua.$Modern {
+    @if ua.$IE55 or ua.$IE6 or ua.$IE7 or ua.$IE8to9 or ua.$Modern {
         word-wrap : $enum;
     }
 }
@@ -71,7 +73,7 @@ https://developer.mozilla.org/ja/docs/Web/CSS/break-after
 @mixin unbreak-box-with-long-text { // block レベル要素
     @include word-break(break-all); /* IE 5+ */
     @if ua.$Modern {
-        @-moz-document url-prefix() { /* override Gecko 1.8~ */
+        @include css-hack(geckoGte180) {
             word-wrap : break-word; // for Firefox 3.6, 6
         }
     }

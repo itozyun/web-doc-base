@@ -1,0 +1,7 @@
+/*  Reset <input type=date>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="date"] {
+    @extend %InputResetter;
+} */

@@ -1,3 +1,20 @@
 /*  <button>
 ------------------------------------------------------------------------------------- */
+@use "../01_var/ua" as ua;
+
+@use "../02_mixin/box-sizing" as *;
+
 @use "../03_reset/button";
+
+@use "./_/BorderField" as *;
+@use "./_/apply-button-style" as *;
+
+button {
+    @extend %BorderField;
+
+    @include apply-button-style(button);
+
+    @if ua.$Modern or ua.$IE8to9 {
+        @include box-sizing(content-box);
+    }
+}

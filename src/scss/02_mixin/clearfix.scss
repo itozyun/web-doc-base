@@ -3,6 +3,8 @@
 ------------------------------------------------------------------------------------- */
 @use "../01_var/ua" as ua;
 
+@use "../02_mixin/css-hack" as *;
+
 @mixin clearfix {
     @if ua.$Unknown {
         &:after {
@@ -10,7 +12,7 @@
             display : table; // for Firedfox 153
             clear   : both;
         }
-    } @else if ua.$Modern or ua.$IE9 or ua.$IE8 or ua.$IE7 {
+    } @else if ua.$Modern or ua.$IE8to9 or ua.$IE7 {
         overflow : hidden;
     } @else if ua.$IE6 or ua.$IE55 {
         zoom : 1;
@@ -19,7 +21,7 @@
     } @else if ua.$MacIE5 {
         display : inline-table;
     } @else {
-        @if ua.$GeckoLte09 or ua.$Gecko12 {
+        @if ua.$GeckoLte12 {
             position : relative; /* for Gecko 0.9.4.1, 1.0.2 */
         }
         &:after {
@@ -32,7 +34,7 @@
                 @if ua.$Opera9 {
                     height : 0; /* for Gecko 0.9~1.7.5 & Opera 9~11(+contentEditable) */
                 }
-            } @else if ua.$GeckoLte09 or ua.$Gecko12 {
+            } @else if ua.$GeckoLte12 {
                 content : "";
                 clear   : both;
                 @if ua.$GeckoLte09 { /* この指定が無いとマージンが消える */
@@ -46,7 +48,7 @@
                 visibility : hidden;
                 @if ua.$Gecko19 {
                     font-size  : 0.1px; /* for Gecko 1.7.5 で発生する隙間を削除, 0 の場合マージンが消える */
-                    @-moz-document url-prefix() { /* override Gecko 1.8~ */
+                    @include css-hack(geckoGte180) { /* override Gecko 1.8~ */
                         content : "";
                     }
                 }

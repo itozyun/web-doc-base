@@ -1,0 +1,7 @@
+/*  Reset <input type=color>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="color"] {
+    @extend %InputResetter;
+} */

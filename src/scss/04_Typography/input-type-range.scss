@@ -1,0 +1,27 @@
+@use "../01_var/ua" as ua;
+@use "../01_var/canuse" as canuse;
+
+@use "../03_reset/input-type-range";
+
+@use "./_/NoBorderField" as *;
+@use "./_/InputStyle";
+@use "./_/LineInputStyle" as *;
+@use "./line-input"; // 属性セレクタ非対応用のフォールバック
+
+/* Styling Cross-Browser Compatible Range Inputs with CSS
+ *   https://css-tricks.com/styling-cross-browser-compatible-range-inputs-css/
+ *
+ *   The range input itself has browser support about like:
+ *   Firefox 23+, Safari 4+, iOS 5+, Chrome 6+, Opera 11+, IE 10+, Android 4.2+.
+ *   So pretty good. This custom styling stuff should largely match that if you
+ *   follow the code in this article.
+ */
+[type="range"] {
+    @if canuse.$ATTRIBUTE_SELECTOR {
+        @if ua.$Modern {
+            @extend %NoBorderField;
+        } @else {
+            @extend %LineInputStyle;
+        }
+    }
+}

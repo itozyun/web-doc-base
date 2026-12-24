@@ -1,0 +1,7 @@
+/*  Reset <input type=month>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="month"] {
+    @extend %InputResetter;
+} */

@@ -1,0 +1,7 @@
+/*  Reset <input type=datetime-local>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="datetime-local"] {
+    @extend %InputResetter;
+} */

@@ -1,0 +1,54 @@
+/* styles for <input type=checkbox | file | image | radio | range>
+ *
+ * <input>    <-(%FormItemCommonStyle)
+ * <textarea> <-(%FormItemCommonStyle)
+ * <select>   <-(%FormItemCommonStyle)
+ * <button>   <-(%FormItemCommonStyle)
+ *
+ * <textarea>                                                    <- %TextFieldStyle + %BorderField
+ * <input type=text>                          <- %LineInputStyle <- %TextFieldStyle + %BorderField
+ * <input type=date>   <- %InputDateTimeStyle <- %LineInputStyle <- %TextFieldStyle + %BorderField
+ * <input type=button>                   <- %InputButtonStyle <- apply-button-style + %BorderField
+ * <input type=checkbox,file,image,radio,range>                                  <-(%NoBorderField)
+ ------------------------------------------------------------------------------------- */
+@use "../../01_var/ua" as ua;
+@use "../../01_var/size" as size;
+@use "../../01_var/color" as color;
+@use "../../01_var/canuse" as canuse;
+
+@use "../../02_mixin/active-focus-pseudo-class" as *;
+@use "../../02_mixin/text-color" as *;
+@use "../../02_mixin/css-hack" as *;
+
+@use "./FormItemCommonStyle" as *;
+
+%NoBorderField {
+    @extend %FormItemCommonStyle;
+
+    @if canuse.$OUTLINE_OFFSET {
+        @if ua.$Gecko19 {
+            margin-top : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH;
+            @include css-hack(geckoGte180) {
+                -moz-outline-offset : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH;
+                margin-top          : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2; // outline-offset + outline-width
+            };
+        } @else {
+            outline-offset : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH;
+            margin-top     : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * 2; // outline-offset + outline-width
+        }
+    } @else if canuse.$OUTLINE {
+        margin-top : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH;
+    }
+
+    @include active-focus-pseudo-class {
+        // @include background-responsive(color.$Light_accent, noprint);
+        @include text-color-responsive(#fff, noprint);
+        @if canuse.$OUTLINE {
+            @if ua.$Gecko19 {
+                -moz-outline-color : color.$Light_accent;
+            } @else {
+                outline-color : color.$Light_accent;
+            }
+        }
+    }
+}

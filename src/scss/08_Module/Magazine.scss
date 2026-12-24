@@ -125,8 +125,14 @@
                 padding     : 0;
                 a {
                     margin-right : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH;
-                    @if canuse.$OUTLINE and ua.$Modern { /* and ua.$GeckoLte19 */
-                        @include inline-block; // ハイコントラストモード :foocus 時の outline の改善 firefox 149, Chrome 146 には不要
+                    @if canuse.$OUTLINE {
+                        @if ua.$Gecko19 {
+                            @include css-hack(geckoGte180) {
+                                @include inline-block; // ハイコントラストモード :foocus 時の outline の改善 firefox 149, Chrome 146 には不要
+                            };
+                        } @else if ua.$Modern {
+                            @include inline-block; // ハイコントラストモード :foocus 時の outline の改善 firefox 149, Chrome 146 には不要
+                        }
                     }
                 }
             }

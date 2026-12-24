@@ -1,0 +1,13 @@
+/* [Reset] InputResetter
+ *
+------------------------------------------------------------------------------------- */
+@use "../../01_var/ua" as ua;
+
+@use "./InputResetter";
+
+%InputTextResetter {
+    @if ua.$Modern {
+        -webkit-appearance : none;
+                appearance : none;
+    }
+}

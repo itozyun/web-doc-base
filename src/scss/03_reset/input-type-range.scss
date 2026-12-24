@@ -1,0 +1,7 @@
+/*  Reset <input type=range>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="range"] {
+    @extend %InputResetter;
+} */

@@ -17,7 +17,10 @@
 // @use "./04_typography/blockquote";
 @use "./04_typography/br";
 
-// @use "./04_typography/button";
+@use "./04_typography/btn-a";
+@use "./04_typography/btn-input";
+@use "./04_typography/button";
+
 @use "./04_typography/cite";
 
 // @use "./04_typography/code";
@@ -27,7 +30,7 @@
 // @use "./04_typography/dl";
 // @use "./04_typography/em";
 @use "./04_typography/figure";
-@use "./04_typography/form";
+// @use "./04_typography/form";
 
 // @use "./04_typography/h1";
 // @use "./04_typography/h2";
@@ -39,23 +42,29 @@
 @use "./04_typography/iframe";
 @use "./04_typography/img";
 
-/*
 @use "./04_typography/input-type-button";
 @use "./04_typography/input-type-checkbox";
+@use "./04_typography/input-type-color";
 @use "./04_typography/input-type-date";
 @use "./04_typography/input-type-datetime-local";
 @use "./04_typography/input-type-email";
+@use "./04_typography/input-type-file";
+@use "./04_typography/input-type-hidden";
+@use "./04_typography/input-type-image";
+@use "./04_typography/input-type-month";
 @use "./04_typography/input-type-number";
 @use "./04_typography/input-type-password";
+@use "./04_typography/input-type-radio";
+@use "./04_typography/input-type-range";
 @use "./04_typography/input-type-reset";
 @use "./04_typography/input-type-search";
+@use "./04_typography/input-type-submit";
+@use "./04_typography/input-type-tel";
+@use "./04_typography/input-type-text";
 @use "./04_typography/input-type-time";
 @use "./04_typography/input-type-url";
-*/
+@use "./04_typography/input-type-week";
 
-@use "./04_typography/input-type-text";
-@use "./04_typography/input-type-hidden";
-@use "./04_typography/input-type-submit";
 @use "./04_typography/ins";
 
 // @use "./04_typography/kbd";
@@ -65,12 +74,15 @@
 @use "./04_typography/q";
 @use "./04_typography/samp";
 
-// @use "./04_typography/select";
+@use "./04_typography/select";
+@use "./04_typography/line-input";
 @use "./04_typography/small";
 
 // @use "./04_typography/strong";
 @use "./04_typography/sub";
 @use "./04_typography/sup";
+
+@use "./04_typography/svg";
 
 // @use "./04_typography/table";
 @use "./04_typography/text-align";
@@ -95,8 +107,6 @@
 @use "./06_layout/ie6-max-width-fix";
 @use "./06_layout/vertical-margins";
 
-@use "./07_parts/apply-button-style-to-a";
-@use "./07_parts/apply-button-style-to-input";
 @use "./07_parts/common-form";
 @use "./07_parts/jump-to-content";
 @use "./07_parts/module-spacer";
@@ -134,6 +144,7 @@
 // @use "./09_article-body/chat";
 @use "./09_article-body/code";
 @use "./09_article-body/dl";
+@use "./09_article-body/form";
 @use "./09_article-body/h1";
 @use "./09_article-body/h2";
 @use "./09_article-body/h3";

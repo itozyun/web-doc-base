@@ -60,12 +60,14 @@
                        -moz-backface-visibility : hidden;
                             backface-visibility : hidden;
                     /* clean-css ignore:start */
-                    -webkit-transition-property : transform;
-                    -webkit-transition          :           0.3s ease-in;
+                    -webkit-transition          :                   0.3s ease-in;
+                    -webkit-transition-property : -webkit-transform;
+                    -webkit-transition          : -webkit-transform 0.3s ease-in, transform 0.3s ease-in;
                     /* clean-css ignore:end */
-                       -moz-transition          : transform 0.3s ease-in;
-                         -o-transition          : transform 0.3s ease-in;
-                            transition          : transform 0.3s ease-in;
+                       -moz-transition          :    -moz-transform 0.3s ease-in, transform 0.3s ease-in;
+                        -ms-transition          :                                 transform 0.3s ease-in; /* IE10 preview */
+                         -o-transition          :      -o-transform 0.3s ease-in, transform 0.3s ease-in;
+                            transition          :                                 transform 0.3s ease-in;
                 }
                 /* :hover で色を変えてスクロール可能であることを知らせる */
                 ##{common.$SIDEBAR_FIXER_ELEMENT_ID_1ST_WHEEL}:hover *, ##{common.$SIDEBAR_FIXER_ELEMENT_ID_2ND_WHEEL}:hover * {
@@ -83,7 +85,7 @@
                 position : relative;
             }
             .#{opt.$Prefix}lW {
-                @if ua.$GeckoLte09 or ua.$Gecko12 {
+                @if ua.$GeckoLte12 {
                     overflow : visible;
                     @if ua.$Gecko12 {
                         @include css-hack(gecko120To121) {
@@ -102,9 +104,9 @@
                 width : 100%; // for position:absolute または :fixed の Chrome 1, Safari 3.2 でアニメ―ションを防ぐ
             }
         }
-        @if ua.$Modern or ua.$Opera7x or ua.$Opera8 {
+        @if ua.$Modern or ua.$OperaLte8 {
             ##{common.$ELEMENT_ID_MAIN_COLUMN} {
-                position : relative; /* for Opera <9, relativeが無いと位置が取れない, IE10~11, EdheHTML18 でも必要 */
+                position : relative; /* for Opera <9, relativeが無いと位置が取れない, IE10~11, EdgeHTML18 でも必要 */
             }
         }
 
@@ -135,7 +137,7 @@
             *  offsetTop/offsetLeft/offsetParentの闇
             *    https://susie-t.hatenadiary.org/entry/20061004/1159942798
             *    > つまりIEには、offsetParentになる要素の条件について以下があるということです。
-            *    > Y対象要素がposition指定なし(またはstatic)のとき、ノードツリー上方で直近のwidthもしくはheightが指定されている要素。
+            *    > 対象要素がposition指定なし(またはstatic)のとき、ノードツリー上方で直近のwidthもしくはheightが指定されている要素。
             *
             *  hasLayout
             *    http://zero.css-happylife.com/property/haslayout.shtml

@@ -1,0 +1,7 @@
+/*  Reset <input type=time>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="time"] {
+    @extend %InputResetter;
+} */

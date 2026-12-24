@@ -1,0 +1,7 @@
+/*  Reset <input type=image>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="image"] {
+    @extend %InputResetter;
+} */

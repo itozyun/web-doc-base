@@ -1,9 +1,12 @@
 @use "../01_var/canuse" as canuse;
 
-@use "./_/InputTextStyle" as *;
+@use "../03_reset/input-type-email" as *;
+
+@use "./_/LineInputStyle" as *;
+@use "./line-input"; // 属性セレクタ非対応用のフォールバック
 
 [type="email"] {
     @if canuse.$ATTRIBUTE_SELECTOR {
-        @extend %InputTextStyle;
+        @extend %LineInputStyle;
     }
 }

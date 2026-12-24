@@ -1,0 +1,7 @@
+/*  Reset <input type=checkbox>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="checkbox"] {
+    @extend %InputResetter;
+} */

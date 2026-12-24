@@ -11,8 +11,8 @@
 @use "../02_mixin/active-focus-pseudo-class" as *;
 @use "../02_mixin/text-color" as *;
 
-@use "../07_parts/_/apply-button-colors" as *;
-@use "../07_parts/_/ButtonBase" as *;
+@use "../04_typography/_/apply-button-colors" as *;
+@use "../04_typography/_/apply-button-style" as *;
 
 @use "../08_module/ArticleFooter";
 @use "./_/article-footer-item" as *;
@@ -27,7 +27,7 @@
     }
 
     a {
-        @extend %ButtonBase;
+        @include apply-button-style(a);
         margin : 0 0 0.5em;
     }
 

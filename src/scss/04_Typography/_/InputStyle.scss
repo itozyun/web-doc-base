@@ -1,27 +1,54 @@
+/* InputStyle
+ *
+ * styles for <input>
+ *
+ * <select>                                                                           %BorderField <- %FormItemCommonStyle
+ * <textarea>                                                    <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=text>                          <- %LineInputStyle <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=date>   <- %InputDateTimeStyle <- %LineInputStyle <- %TextFieldStyle + %BorderField <- %FormItemCommonStyle
+ * <input type=button>                   <- %InputButtonStyle <- apply-button-style + %BorderField <- %FormItemCommonStyle
+ * <input type=checkbox,file,image,radio,range>                                  <- %NoBorderField <- %FormItemCommonStyle
+ ------------------------------------------------------------------------------------- */
+/*
+ * # BOX-SIZING について
+ *
+ *   1. [type=*]: border-box
+ *        Gecko 1.0~1.9.0, Opera 7~8.6, IE 5~5.5
+ *   2. [type=*]: content-box
+ *        IE 8~9, Modern
+ *   3. [type=button]: border-box, TextField: content-box
+ *        IE 6~7, Opera 9
+ *   4. [type=button]: content-box, TextField: border-box
+ *        Gecko ~0.9.x
+------------------------------------------------------------------------------------- */
 @use "../../01_var/ua" as ua;
-@use "../../01_var/quirks" as quirks;
 @use "../../01_var/size" as size;
+@use "../../01_var/color" as color;
+@use "../../01_var/quirks" as quirks;
 
 @use "../../02_mixin/font-family-japanese" as *;
 @use "../../02_mixin/box-sizing" as *;
+@use "../../02_mixin/active-focus-pseudo-class" as *;
+@use "../../02_mixin/text-color" as *;
 
-@use "./form-item-padding" as *;
+@use "./FormItemCommonStyle" as *;
 
 input {
-    @extend %UDFontFamily;
-    @include form-item-padding;
+    // @extend %UDFontFamily;
+    font-family: inherit;
 
     @if ua.$Opera7x == false {
-        line-height : 1; // Opera 7.x input[type=text] に触れなくなる
+        line-height : 1; // TODO 7.2 では? -> Opera 7.x input[type=text] に触れなくなる
     }
 
-    @if ua.$GeckoLte19 or ua.$OperaLte9 or quirks.$IE5X_ALWAYS_BORDER_BOX {
-        @if ua.$GeckoLte19 {
-            @include box-sizing(border-box);
-        }
-        height : #{size.$PARAGRAPH_LINE_HEIGHT_EM + size.$INPUT_BORDER_WIDTH * 2};
-    } @else {
+    @if ua.$GeckoLte19 {
+        @include box-sizing(border-box);
+    }
+    @if ua.$Modern or ua.$IE8to9 {
         @include box-sizing(content-box);
-        height : 1em;
+    }
+
+    @include active-focus-pseudo-class {
+        @include text-color-responsive(color.$Light_accent, noprint);
     }
 }

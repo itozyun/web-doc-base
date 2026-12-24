@@ -5,7 +5,7 @@
     @if canuse.$DISPLAY_INLINE_BLOCK {
         @if ua.$Opera70 {
             display : inline-table;
-        } @else if ua.$Gecko09 or ua.$Gecko12 or ua.$Gecko13to19 {
+        } @else if ua.$Gecko09 or ua.$Gecko10to19 {
             /* clean-css ignore:start */
             @if ua.$Gecko19 {
                 display : inline-block; // for Gecko 1.9.0
@@ -16,7 +16,7 @@
         } @else {
             display : inline-block;
         }
-        @if ua.$Opera8 or ua.$Opera7x {
+        @if ua.$OperaLte8 {
             vertical-align : top;
         }
     }

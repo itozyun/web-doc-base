@@ -1,3 +1,7 @@
-/*  Reset <input>
+/*  Reset <input type=number>
 ------------------------------------------------------------------------------------- */
 @use "./_/InputResetter" as *;
+
+/* [type="number"] {
+    @extend %InputResetter;
+} */

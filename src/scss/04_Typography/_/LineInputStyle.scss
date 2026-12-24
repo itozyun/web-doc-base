@@ -1,0 +1,60 @@
+/* styles for <input type=text | url | search | password | email | time | date | datetime-local | date | month | week>
+ *
+ *
+ * <textarea>                                                    <- %TextFieldStyle + %BorderField
+ * <input type=text>                          <-(%LineInputStyle)<- %TextFieldStyle + %BorderField
+ * <input type=date>   <- %InputDateTimeStyle <-(%LineInputStyle)<- %TextFieldStyle + %BorderField
+ * <input type=button>                   <- %InputButtonStyle <- apply-button-style + %BorderField
+ * <input type=checkbox,file,image,radio,range>                                  <- %NoBorderField
+ ------------------------------------------------------------------------------------- */
+/*
+ * @see InputStyle
+ *   [type=text] が content-box なのは、
+ *     * Modern
+ *     * IE 6~9
+ *     * Opera 9
+ ------------------------------------------------------------------------------------- */
+@use "../../01_var/ua" as ua;
+@use "../../01_var/size" as size;
+@use "../../01_var/quirks" as quirks;
+@use "../../01_var/canuse" as canuse;
+
+@use "../../02_mixin/box-sizing" as *;
+
+@use "./BorderField" as *;
+@use "./TextFieldStyle" as *;
+@use "./InputStyle";
+
+@mixin apply-line-input-style {
+    @extend %BorderField;
+    @extend %TextFieldStyle;
+
+    @if ua.$GeckoLte19 or ua.$OperaLte8 or quirks.$IE5X_ALWAYS_BORDER_BOX {
+        // border-box: Gecko 0.6~1.9.0, Opera 7~8.6, IE 5~5.5
+        height : #{size.$PARAGRAPH_LINE_HEIGHT_EM + size.$INPUT_BORDER_WIDTH * 2};
+        @if ua.$Opera72 == false { // @see apply-button-style
+            line-height : size.$PARAGRAPH_LINE_HEIGHT; // TODO 7.x では? -> 2. ハイコントラストでフォーカスした時にクラッシュするプロパティ
+        }
+    } @else if ua.$Opera9 {
+        // content-box: Opera 9~9.3
+        height      : size.$PARAGRAPH_LINE_HEIGHT_EM;
+        line-height : size.$PARAGRAPH_LINE_HEIGHT_EM;
+        @if ua.$Opera9 {
+            @include box-sizing(content-box); /* @see InputStyle, TODO <textarea> にも必要? */
+        }
+    } @else {
+        // content-box: Modern, IE 6~9
+        height      : 1em;
+        // line-height : 1; InputStyle で設定
+    }
+}
+
+%LineInputStyle {
+    @if ua.$IE7 {
+        @at-root input#{&} {
+            @include apply-line-input-style;
+        }
+    } @else {
+        @include apply-line-input-style;
+    }
+}

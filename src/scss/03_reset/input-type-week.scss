@@ -1,0 +1,7 @@
+/*  Reset <input type=week>
+------------------------------------------------------------------------------------- */
+@use "./_/InputResetter" as *;
+
+/* [type="week"] {
+    @extend %InputResetter;
+} */

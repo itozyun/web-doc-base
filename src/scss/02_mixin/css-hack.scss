@@ -14,6 +14,7 @@ $_COMMENT_OUT : (
     'chromeGte53'          : if(sass(ua.$Modern): 1; else: 0;),
     'chrome1Safari3'       : if(sass(ua.$Modern): 1; else: 0;),
     'gecko120To121'        : if(sass(ua.$Gecko12): 1; else: 0;),
+    'geckoGte180'          : if(sass(ua.$Gecko19 or ua.$Modern): 1; else: 0;),
     'onlyFirefoxOS22'      : if(sass(ua.$Modern): 1; else: 0;)
 ) !default;
 
@@ -84,6 +85,10 @@ $_COMMENT_OUT : (
             }
         } @else if $targetGroup == 'gecko120To121' { // Gecko 1.2.0~1.2.1
             & [_lazyhack_="_:lang(x)"] {
+                @content;
+            }
+        } @else if $targetGroup == 'geckoGte180' { // Gecko 1.8.0~1.9.0
+            @-moz-document url-prefix() {
                 @content;
             }
         }

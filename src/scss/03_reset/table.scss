@@ -1,6 +1,7 @@
 /*  reset <table>
 ------------------------------------------------------------------------------------- */
 @use "../01_var/ua" as ua;
+@use "../01_var/size" as size;
 
 @use "../02_mixin/unbreak" as *;
 
@@ -9,6 +10,17 @@ table {
         font-size : 1em;
     }
 }
+    table, table > *, tr, th, td /*, caption, thead, tbody, tfoot, tr, th, td */ {
+        @if ua.$Gecko07 or ua.$Gecko08 or ua.$Gecko09 {
+            // font-size : 1em; // Gecko ~0.9.5 で table 内に font-size が継承されない
+        }
+    }
+    caption, th, td {
+        @if ua.$Gecko07 or ua.$Gecko08 or ua.$Gecko09 {
+            font-size : size.$FONTSIZE_DEFAULT * 1px; // Gecko ~0.9.1 で table 内に font-size が継承されない
+        }
+    }
+
     thead, caption {
         @include unbreak-after;
     }

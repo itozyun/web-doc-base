@@ -11,69 +11,176 @@
 @use "sass:math";
 
 @use "../01_var/ua" as ua;
-@use "../01_var/options" as opt;
 @use "../01_var/size" as size;
+@use "../01_var/color" as color;
+@use "../01_var/canuse" as canuse;
+@use "../01_var/options" as opt;
 
 @use "../02_mixin/clearfix" as *;
 @use "../02_mixin/unbreak" as *;
 @use "../02_mixin/mq" as *;
 
 @use "../04_typography/form";
+@use "../04_typography/line-input";
+
+$-caption-column-width : 40%;
+$-gap-between-caption-and-form : 1em;
+$-unit : math.unit(size.$INPUT_BORDER_WIDTH);
+
+%-legend {
+    @if // ua.$IE5 == false and
+    ua.$Gecko09 == false {
+        float      : left;
+        width      : $-caption-column-width;
+        text-align : right;
+    }
+    @if ua.$GeckoLte09 == false {
+        display : block; // TODO 必要?
+    }
+}
+
+%-label {
+    @extend %-legend;
+
+    @if // ua.$IE5 == false and
+    ua.$Gecko09 == false {
+        @if $-unit == em {
+            padding : math.div(size.$PARAGRAPH_LINE_HEIGHT_EM - 1em, 2) + size.$INPUT_BORDER_WIDTH 0;
+        } @else {
+            margin  : size.$INPUT_BORDER_WIDTH 0;
+            padding : math.div(size.$PARAGRAPH_LINE_HEIGHT_EM - 1em, 2) 0;
+        }
+    }
+    @if ua.$GeckoLte09 == false {
+        // display : block; // Gecko 0.9.4 でフォームが消える!
+    }
+}
 
 .#{opt.$Prefix}commonForm {
+    // TODO @include multi-column
+
     display : block;
 
     @at-root #{&}-pair {
-        @if ua.$IE5 == false {
+        @if // ua.$IE5 == false and 
+        ua.$Gecko09 == false {
             @include clearfix;
         }
         @include unbreak-inside;
-        margin-bottom : 1em;
-    }
-        & label {
-            @if ua.$IE5 == false {
-                float   : left;
-                width   : 7em;
-                padding : math.div(size.$PARAGRAPH_LINE_HEIGHT_EM - 1em, 2) 0;
-                @if ua.$GeckoLte09 {
-                    @if ua.$Gecko09 {
-                        float : none; // Gecko 0.9+ でラベルが消えるので左右に並べない
-                        width : auto;
+
+        @if ua.$IE5 {
+            padding : 0 0 1em;
+        } @else if ua.$WinIELte7 {
+            padding : 0 #{(size.$INPUT_BORDER_WIDTH + size.$FORM_ITEM_PADDING_LR) * 2 + $-gap-between-caption-and-form} 1em 0;
+        } @else {
+            margin-bottom : 1em;
+        }
+
+        @if canuse.$CHILD_COMBINATOR {
+            > label {
+                @extend %-label;
+            }
+            > legend {
+                @extend %-legend;
+            }
+        } @else {
+            label {
+                @extend %-label;
+            }
+            legend {
+                @extend %-legend;
+            }
+            * label {
+                @if true or ua.$IE5 == false {
+                    float : none;
+                    width : auto;
+                    @if $-unit == em {
+                        padding : 0;
+                    } @else {
+                        padding : 0;
+                        margin  : 0;
                     }
-                } @else {
-                    display : block; // Gecko 0.9.4 でフォームが消える!
                 }
+                display : inline;
             }
         }
+    }
 
         @at-root #{&}-wrap {
             display : block;
+
             @if ua.$LegacyOperaOrGecko {
                 @if ua.$Gecko09 {
                     margin : 0.5em 1em;
                 } @else {
-                    margin : 0 0 1em 8em;
+                    margin       : 0 0 1em $-caption-column-width;
+                    padding-left : 1em;
                 }
-            } @else if ua.$IE5 == false {
-                /* 入力エリアの padding と border 分 px サイズでマージンを右に取る */
-                margin : 0 #{(size.$INPUT_BORDER_WIDTH + size.$FORM_ITEM_PADDING_LR) * 2} 0 8em;
+            } @else if ua.$IE5 {
+
+            } @else if ua.$WinIELte7 {
+                width : 60%;
+                margin-left : $-gap-between-caption-and-form;
             } @else {
-                margin : 0.5em 1em;
+                /* 入力エリアの padding と border 分 px サイズでマージンを右に取る */
+                @if ua.$IE8to9 {
+                    margin : 0 #{(size.$INPUT_BORDER_WIDTH + size.$FORM_ITEM_PADDING_LR) * 2} 0 $-caption-column-width;
+                          // ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ フォーカスの上線が消える
+                } @else {
+                    margin : 0 #{(size.$INPUT_BORDER_WIDTH + size.$FORM_ITEM_PADDING_LR) * 2} 0 $-caption-column-width;
+                }
+                padding-left : $-gap-between-caption-and-form;
+            }
+            @if ua.$IE5 {
+                textarea, select {
+                    width : 100%; // .lineinput に設定するとフォーカスで要素が伸びる
+                }
+                width : auto; // width 指定があるとフォーカスで要素が大きくなる
+            } @else {
+                .lineinput, textarea, select {
+                    width : 100%;
+                    @if ua.$IE7 or ua.$IE6 {
+                        float : left; /* 上に出来る余白を消す、ie5 はカラムが壊れる */
+                    }
+                }
+            }
+            @if canuse.$CHILD_COMBINATOR {
+                > * {
+                    @if ua.$WinIELte7 {
+                        margin : 0 !important; // margin を 0 にしないとタブフォーカスで要素がズレる
+                    }
+                    @if ua.$GeckoLte09 {
+                        display : block; /* 上に出来る余白を消す */
+                    }
+                }
+            } @else {
+                * {
+                    @if ua.$IE5 {
+                        margin : 0 0 0 $-gap-between-caption-and-form;
+                    } @else if ua.$WinIELte7 {
+                        margin : 0 !important; // margin を 0 にしないとフォーカスで要素がズレる
+                    }
+                }
             }
 
-            * {
-                width : 100%;
-                @if ua.$IE7 or ua.$IE6 {
-                    float : left; /* 上に出来る余白を消す、ie5 はカラムが壊れる */
-                }
+            label {
                 @if ua.$GeckoLte09 {
-                    display : block; /* 上に出来る余白を消す */
+                    display : inline;
                 }
+                margin-left : .5em;
             }
         }
 
         @at-root #{&}-send {
             text-align : right;
+
+            @if canuse.$LAST_CHILD_PSEUDO_CLASS {
+                :last-child {
+                    margin-right : 0;
+                }
+            } @else {
+                margin-right : size.$FORCED_COLORS_FOCUS_BORDER_WIDTH * -2;
+            }
         }
 
     /*  WSXGA
@@ -81,16 +188,35 @@
     @include mq(WSXGA) {
         max-width : 40em;
     }
+    /*  PHABLET
+    ------------------------------------------------------------------------------------- */
+    @include mq(phablet) {
+        @at-root #{&}-pair {
+            > label, > legend {
+                width : 7em;
+            }
+        }
+        @at-root #{&}-wrap {
+            margin-left : 7em;
+        }
+    }
     /*  Phone
     ------------------------------------------------------------------------------------- */
     @include mq(phone) {
-        & label {
-            float   : none;
-            width   : auto;
+        @at-root #{&}-pair {
+            > label {
+                padding : 0;
+                margin  : 0;
+            }
+            > label, > legend {
+                float      : none;
+                width      : auto;
+                text-align : left;
+            }
         }
-
         @at-root #{&}-wrap {
-            margin-left : 0;
+            margin-left  : 0;
+            padding-left : 0;
         }
     }
 }
