@@ -78,10 +78,12 @@ Attribute Selector Tests,
 <a href="datauri-webfont.html">Data URI'ed Web fonts</a>,
 <a href="dynamic-pseudo-classes.html">Interaction of form components</a>,
 <a href="dynamic-script.html">Test Dynamic Script</a>,
+<a href="form-item-styling.html">フォーム部品のスタイリング</a>,
 <a href="form.html">フォーム部品の実装状況</a>,
 <a href="icon.html">アイコンとスプラッシュ画面のテスト</a>,
 <a href="importHack.html">import hack</a>,
 <a href="javascript-implementation.html">Javascript 実装状況と深刻なバグ</a>,
+<a href="noscript-css.html">noscript 用 CSS の記述位置</a>,
 <a href="richlink.html">RichLinkのテスト</a>,
 <a href="white-space.html">white space のテスト</a>
 </menu>
@@ -118,9 +120,9 @@ Attribute Selector Tests,
     <p class="member"><span lang="">lang</span>, <span lang="">lang=""</span>, <span lang="en">lang="en"</span>, <span lang="en-US">lang="en-US"</span>, <span lang="multi en en-US">lang="multi en en-US"</span>, <span lang="en en-US">lang="en en-US"</span>
     </p><li>[lang|="en"] <q title="MDN > 属性セレクタ" cite="https://developer.mozilla.org/ja/docs/Web/CSS/Attribute_selectors">lang という名前の属性の値が正確に en と一致するか、 en で始まり直後にハイフン (- (U+002D)) が続く要素を表します。</q>
     <p class="hyphen"><span lang="">lang</span>, <span lang="">lang=""</span>, <span lang="en">lang="en"</span>, <span lang="en-US">lang="en-US"</span>, <span lang="multi en en-US">lang="multi en en-US"</span>
-    </p><li>[lang^=en] valude で始まる
+    </p><li>[lang^=en] value で始まる
     <p class="start"><span lang="">lang</span>, <span lang="">lang=""</span>, <span lang="en">lang="en"</span>, <span lang="en-US">lang="en-US"</span>, <span lang="multi en en-US">lang="multi en en-US"</span>
-    </p><li>[lang$=en] valude で終わる
+    </p><li>[lang$=en] value で終わる
     <p class="end"><span lang="">lang</span>, <span lang="">lang=""</span>, <span lang="en">lang="en"</span>, <span lang="en-US">lang="en-US"</span>, <span lang="multi en en-US">lang="multi en en-US"</span>
     </p><li>[lang*=en] en を含む
     <p class="contain"><span lang="">lang</span>, <span lang="">lang=""</span>, <span lang="en">lang="en"</span>, <span lang="en-US">lang="en-US"</span>, <span lang="multi en en-US">lang="multi en en-US"</span>
@@ -136,9 +138,9 @@ Attribute Selector Tests,
     <p class="member"><span attr="">attr</span>, <span attr="">attr=""</span>, <span attr="value">attr="value"</span>, <span attr="value-1">attr="value-1"</span>, <span attr="multi value value-1">attr="multi value value-1"</span>, <span attr="value value-1">attr="value value-1"</span>
     </p><li>[attr|="value"] <q title="MDN > 属性セレクタ" cite="https://developer.mozilla.org/ja/docs/Web/CSS/Attribute_selectors">attr という名前の属性の値が正確に value と一致するか、 value で始まり直後にハイフン (- (U+002D)) が続く要素を表します。</q>
     <p class="hyphen"><span attr="">attr</span>, <span attr="">attr=""</span>, <span attr="value">attr="value"</span>, <span attr="value-1">attr="value-1"</span>, <span attr="multi value value-1">attr="multi value value-1"</span>
-    </p><li>[attr^=value] valude で始まる
+    </p><li>[attr^=value] value で始まる
     <p class="start"><span attr="">attr</span>, <span attr="">attr=""</span>, <span attr="value">attr="value"</span>, <span attr="value-1">attr="value-1"</span>, <span attr="multi value value-1">attr="multi value value-1"</span>
-    </p><li>[attr$=value] valude で終わる
+    </p><li>[attr$=value] value で終わる
     <p class="end"><span attr="">attr</span>, <span attr="">attr=""</span>, <span attr="value">attr="value"</span>, <span attr="value-1">attr="value-1"</span>, <span attr="multi value value-1">attr="multi value value-1"</span>
     </p><li>[attr*=value] value を含む
     <p class="contain"><span attr="">attr</span>, <span attr="">attr=""</span>, <span attr="value">attr="value"</span>, <span attr="value-1">attr="value-1"</span>, <span attr="multi value value-1">attr="multi value value-1"</span>

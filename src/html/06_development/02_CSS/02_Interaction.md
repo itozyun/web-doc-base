@@ -20,9 +20,9 @@
 <table>
 <thead>
 <tr>
-<th rowspan=2>ブラウザ<th colspan=3><code>&lt;a&gt;</code><th colspan=3><code>&lt;form&gt;</code>部品<th rowspan=2>:target
+<th rowspan=2>ブラウザ<th colspan=3><code>&lt;a&gt;</code><th colspan=3><code>&lt;form&gt;</code> 部品<th rowspan=2><span class="v">:target</span>
 <tr>
-<th>:hover<th>:active<th>:focus<th>:hover<th>:active<th>:focus
+<th><span class="v">:hover</span><th>:active<th>:focus<th>:hover<th>:active<th>:focus
 <tbody>
 <tr>
 <th><span class="ico">IE</span> ~6(*2)<td>✔<td>✔<td><code>:active</code> で代替<td>×<td>×<td>×<td>×

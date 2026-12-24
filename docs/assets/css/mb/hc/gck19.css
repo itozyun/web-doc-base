@@ -2,12 +2,50 @@
 .AMeta,
 .Pager,
 .SocialBtns,
+[type=button]:active,
+[type=button]:focus,
+[type=color]:active,
+[type=color]:focus,
+[type=date]:active,
+[type=date]:focus,
+[type=datetime-local]:active,
+[type=datetime-local]:focus,
+[type=email]:active,
+[type=email]:focus,
+[type=month]:active,
+[type=month]:focus,
+[type=number]:active,
+[type=number]:focus,
+[type=password]:active,
+[type=password]:focus,
+[type=range]:active,
+[type=range]:focus,
+[type=reset]:active,
+[type=reset]:focus,
+[type=search]:active,
+[type=search]:focus,
+[type=submit]:active,
+[type=submit]:focus,
+[type=tel]:active,
+[type=tel]:focus,
+[type=text]:active,
+[type=text]:focus,
+[type=time]:active,
+[type=time]:focus,
+[type=url]:active,
+[type=url]:focus,
+[type=week]:active,
+[type=week]:focus,
 a:active img,
 a:focus img,
 blockquote,
-form :active,
-form :focus,
-td {
+button:active,
+button:focus,
+select:active,
+select:focus,
+td,
+textarea:active,
+textarea:focus {
   border-style: dotted
 }
 table,
@@ -16,7 +54,7 @@ tfoot td {
 }
 :active,
 :focus {
-  outline: solid 2px
+  -moz-outline: 2px solid
 }
 .ico path {
   fill: currentColor
@@ -68,5 +106,5 @@ td {
 }
 .js-pica-thumbnail:active,
 .js-pica-thumbnail:focus {
-  outline: 0
+  -moz-outline: 0
 }

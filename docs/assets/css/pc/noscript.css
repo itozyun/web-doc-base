@@ -11,14 +11,47 @@
 h2 {
   -webkit-transition-property: background-color,color,border-color
 }
-input,
-textarea {
-  margin: 0;
-  padding: .45em 8px
+a:active,
+a:focus {
+  background-color: #3079ed!important
 }
+[type=button],
+[type=date],
+[type=datetime-local],
+[type=email],
+[type=month],
+[type=number],
+[type=password],
+[type=reset],
+[type=search],
 [type=submit],
-hr {
-  background: #d0d0d0
+[type=tel],
+[type=text],
+[type=time],
+[type=url],
+[type=week],
+a.btn,
+button,
+select,
+textarea {
+  border-width: 2px
+}
+button,
+input {
+  -moz-box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  font-size: 1em;
+  box-sizing: content-box
+}
+a:active,
+a:focus,
+input:active,
+input:focus,
+select:active,
+select:focus,
+textarea:active,
+textarea:focus {
+  outline: transparent solid 2px
 }
 .BlogArchive :link:hover,
 .BlogArchive :visited:hover,
@@ -30,14 +63,54 @@ hr {
 .aBodyRoot a:focus,
 :link,
 :visited,
+a.btn:link,
+a.btn:visited,
 a:focus,
 dfn,
 ins {
   text-decoration: none
 }
-a:active,
-a:focus {
-  background-color: #3079ed!important
+.AAuthor p,
+.ADesc p,
+.note .box,
+dl .box,
+figure,
+h2,
+input,
+li .box,
+pre code,
+tr .box {
+  margin: 0
+}
+[type=button],
+[type=reset],
+[type=submit],
+a.btn,
+button {
+  vertical-align: top;
+  padding: .45em 1em;
+  background: #d0d0d0
+}
+a.btn,
+button,
+hr {
+  background: #d0d0d0
+}
+a.btn,
+button {
+  background: var(--color-casual-fill)
+}
+.AHead-labels a,
+.SocialBtns a,
+.Subscribe a,
+[type=button],
+[type=reset],
+[type=submit],
+a.btn,
+button {
+  height: 1em;
+  text-overflow: ellipsis;
+  white-space: pre
 }
 .BlogArchive th,
 .Magazine-date {
@@ -72,26 +145,18 @@ sub,
 sup {
   position: relative
 }
-.hscroll tr pre,
-pre {
-  white-space: -webkit-pre-wrap;
-  white-space: pre-wrap
+a.btn,
+kbd {
+  cursor: pointer
 }
-@font-face {
-  font-family: "YuGothic M";
-  src: local("Yu Gothic Medium"),local("Yu Gothic");
-  font-weight: 500
-}
-body,
-input,
-textarea {
-  font-family: -apple-system,BlinkMacSystemFont,".SFNSDisplay-Regular","Avenir Next",Avenir,"Open Sans","Helvetica Neue",Helvetica,Arial,Verdana,Roboto,"UD Digi Kyokasho NP-R",YuKyokasho,"游ゴシック Medium","Yu Gothic Medium","游ゴシック","Yu Gothic","游ゴシック体",YuGothic,"ヒラギノ角ゴ ProN W3","Hiragino Kaku Gothic ProN","ヒラギノ角ゴ Pro W3","Hiragino Kaku Gothic Pro","メイリオ",Meiryo,"ＭＳ Ｐゴシック","MS PGothic","M+ 1p","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol" sans-serif
+[type=submit],
+body {
+  font-family: "UD Digi Kyokasho NP-R",YuKyokasho,"Avenir Next",Avenir,Roboto,"Open Sans","Helvetica Neue",Helvetica,Verdana,Arial,"メイリオ",Meiryo,"ヒラギノ角ゴ ProN W3","Hiragino Kaku Gothic ProN","ヒラギノ角ゴ Pro W3","Hiragino Kaku Gothic Pro","平成角ゴシック","Heisei Kaku Gothic","ＭＳ Ｐゴシック","MS PGothic","M+ 1p","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji","Noto Emoji",sans-serif
 }
 @supports (-moz-appearance:none) and (display:contents) and (not (ruby-position:over)) and (not (-moz-osx-font-smoothing:auto)) and (not (text-align-last:auto)) {
   @media (-moz-os-version:windows-win8) and (-moz-overlay-scrollbars) {
-    body,
-    input,
-    textarea {
+    [type=submit],
+    body {
       font-family: sans-serif
     }
   }
@@ -103,14 +168,20 @@ textarea {
 .ABody h5,
 .ABody h6,
 .AHead h1 {
-  font-family: "游明朝",YuMincho,"ヒラギノ明朝 ProN W3","Hiragino Mincho ProN","HG明朝E","ＭＳ Ｐ明朝","ＭＳ 明朝",serif
+  font-family: "游明朝",YuMincho,"ヒラギノ明朝 ProN W3","Hiragino Mincho ProN","HG明朝B","ＭＳ Ｐ明朝","ＭＳ 明朝","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji","Noto Emoji",serif
 }
 code,
 kbd,
 samp,
 var {
-  font-family: SFMono-Regular,Consolas,Meiryo,monospace;
+  font-family: SFMono-Regular,Menlo,Consolas,Monaco,"Courier New",Courier,"Hiragino Kaku Gothic ProN",Meiryo,"Osaka-等幅",Osaka-Mono,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji","Noto Emoji",monospace;
   word-wrap: break-word
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit
 }
 :active,
 :focus {
@@ -131,7 +202,9 @@ html {
 .Header,
 .Header h1,
 .aa,
+a.btn,
 body,
+button,
 input {
   line-height: 1
 }
@@ -171,38 +244,12 @@ table {
 .tl thead td,
 .tl thead th,
 :visited,
+a.btn:visited,
 blockquote pre code,
-body {
+body,
+btn:link {
   color: #111;
   color: var(--color-text)
-}
-del {
-  text-decoration: line-through
-}
-dfn {
-  border-bottom: 1px dotted;
-  cursor: help
-}
-.AAuthor p,
-.ADesc p,
-.note .box,
-dl .box,
-figure,
-h2,
-li .box,
-pre code,
-tr .box {
-  margin: 0
-}
-.hscroll,
-p,
-pre,
-tr blockquote pre {
-  margin: 1em 0
-}
-dd,
-li {
-  margin-bottom: .3em
 }
 :root {
   --color-fill: #f8fbf8;
@@ -215,17 +262,283 @@ li {
   --color-hover: #3079ed;
   --color-visited-hover: #515
 }
-form :invalid {
-  box-shadow: none;
-  color: red
+:link,
+:visited {
+  background-color: transparent
 }
 :link:hover,
-form :active,
-form :focus {
+:visited:hover,
+[type=button]:hover,
+[type=reset]:hover,
+[type=submit]:hover,
+a:active,
+a:focus:hover,
+button:hover {
+  text-decoration: underline
+}
+:link,
+:link *,
+:visited,
+:visited * {
+  -webkit-transition: .3s ease-in;
+  -moz-transition: background-color .3s ease-in,color .3s ease-in,border-color .3s ease-in;
+  -o-transition: background-color .3s ease-in,color .3s ease-in,border-color .3s ease-in;
+  transition: background-color .3s ease-in,color .3s ease-in,border-color .3s ease-in
+}
+a {
+  color: #777;
+  color: var(--color-casual-text);
+  border-color: transparent
+}
+.tl thead tr :link,
+:link,
+blockquote .tl tbody tr th :link {
+  color: #24c;
+  color: var(--color-link)
+}
+:link:hover {
   color: #3079ed;
   color: var(--color-accent);
   border-color: #3079ed;
   border-color: var(--color-accent)
+}
+:visited:hover {
+  color: #515;
+  color: var(--color-visited-hover);
+  border-color: #515;
+  border-color: var(--color-visited-hover)
+}
+.ADesc,
+.ribbon .AHead,
+.ribbon .BreadcrumbList,
+.ribbon a,
+:link .RichLink-meta,
+:visited .RichLink-meta {
+  color: #bbb
+}
+a:active,
+a:active *,
+a:focus,
+a:focus * {
+  color: #fff!important
+}
+.ribbon :link {
+  color: #bbe
+}
+.ribbon .AHead h1,
+.ribbon :visited,
+.ribbon btn:link,
+.ribbon btn:visited,
+.tl tbody :hover th :link,
+.tl tbody :hover th :visited,
+blockquote:target:after,
+tbody :hover th :link,
+tbody :hover th :visited {
+  color: #fff
+}
+.ribbon :link:hover {
+  color: #3079ed;
+  border-color: #3079ed
+}
+.ribbon :visited:hover {
+  color: #c8e;
+  border-color: #c8e
+}
+a.btn {
+  overflow: hidden;
+  color: #111;
+  color: var(--color-text);
+  display: inline-block;
+  text-align: center
+}
+.AHead-labels a:active,
+.AHead-labels a:focus,
+.SocialBtns a:active,
+.SocialBtns a:focus,
+.Subscribe a:active,
+.Subscribe a:focus,
+a.btn:active,
+a.btn:focus {
+  outline: 0;
+  border-style: dotted;
+  border-color: #f8fbf8;
+  border-color: var(--color-fill)
+}
+a.btn:link:hover,
+a.btn:visited:hover {
+  color: #111;
+  color: var(--color-text);
+  border-color: #d0d0d0;
+  border-color: var(--color-casual-fill);
+  text-decoration: underline
+}
+.ribbon btn:link:hover,
+.ribbon btn:visited:hover {
+  color: #fff;
+  border-color: #363636
+}
+[type=button],
+[type=checkbox],
+[type=date],
+[type=datetime-local],
+[type=email],
+[type=file],
+[type=image],
+[type=month],
+[type=number],
+[type=password],
+[type=radio],
+[type=range],
+[type=reset],
+[type=search],
+[type=submit],
+[type=tel],
+[type=text],
+[type=time],
+[type=url],
+[type=week],
+button,
+select,
+textarea {
+  margin: 0 4px 4px 0
+}
+[type=button]:invalid,
+[type=checkbox]:invalid,
+[type=date]:invalid,
+[type=datetime-local]:invalid,
+[type=email]:invalid,
+[type=file]:invalid,
+[type=image]:invalid,
+[type=month]:invalid,
+[type=number]:invalid,
+[type=password]:invalid,
+[type=radio]:invalid,
+[type=range]:invalid,
+[type=reset]:invalid,
+[type=search]:invalid,
+[type=submit]:invalid,
+[type=tel]:invalid,
+[type=text]:invalid,
+[type=time]:invalid,
+[type=url]:invalid,
+[type=week]:invalid,
+button:invalid,
+select:invalid,
+textarea:invalid {
+  color: red
+}
+.ABody h2,
+.ABody h2 *,
+.tl tbody :hover td,
+.tl tbody :hover td:before,
+.tl tbody :hover th,
+[type=button]:active,
+[type=button]:focus,
+[type=date]:active,
+[type=date]:focus,
+[type=datetime-local]:active,
+[type=datetime-local]:focus,
+[type=email]:active,
+[type=email]:focus,
+[type=month]:active,
+[type=month]:focus,
+[type=number]:active,
+[type=number]:focus,
+[type=password]:active,
+[type=password]:focus,
+[type=reset]:active,
+[type=reset]:focus,
+[type=search]:active,
+[type=search]:focus,
+[type=submit]:active,
+[type=submit]:focus,
+[type=tel]:active,
+[type=tel]:focus,
+[type=text]:active,
+[type=text]:focus,
+[type=time]:active,
+[type=time]:focus,
+[type=url]:active,
+[type=url]:focus,
+[type=week]:active,
+[type=week]:focus,
+button:active,
+button:focus,
+select:active,
+select:focus,
+tbody :hover td[colspan]:after,
+textarea:active,
+textarea:focus {
+  border-color: #3079ed;
+  border-color: var(--color-accent)
+}
+.aa :link:hover,
+.prettyprint :link:hover,
+input:active,
+input:focus {
+  color: #3079ed;
+  color: var(--color-accent)
+}
+[type=button],
+[type=reset],
+[type=submit] {
+  overflow: hidden;
+  color: #111;
+  color: var(--color-text);
+  background: var(--color-casual-fill)
+}
+[type=button]:active,
+[type=reset]:active,
+[type=submit]:active,
+button:active,
+button:focus {
+  outline: 0;
+  border-style: dotted;
+  border-color: #f8fbf8!important;
+  border-color: var(--color-fill)!important;
+  background: #3079ed;
+  color: #fff
+}
+[type=button]:focus,
+[type=reset]:focus,
+[type=submit]:focus {
+  outline: 0;
+  border-style: dotted;
+  border-color: #f8fbf8!important;
+  border-color: var(--color-fill)!important;
+  background: #3079ed;
+  color: #fff;
+  outline-offset: -2px
+}
+::-moz-focus-inner {
+  border: 0
+}
+button {
+  overflow: hidden;
+  color: #111;
+  color: var(--color-text)
+}
+.hscroll tr pre,
+pre {
+  white-space: -webkit-pre-wrap;
+  white-space: pre-wrap
+}
+del {
+  text-decoration: line-through
+}
+dfn {
+  border-bottom: 1px dotted;
+  cursor: help
+}
+.hscroll,
+p,
+pre,
+tr blockquote pre {
+  margin: 1em 0
+}
+dd,
+li {
+  margin-bottom: .3em
 }
 iframe,
 img {
@@ -277,87 +590,280 @@ a:focus img {
   position: relative;
   top: 2px
 }
-[type=submit],
-[type=text],
-textarea {
-  border-width: 2px;
-  border-color: #d0d0d0
+input {
+  -khtml-border-radius: 0;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  border-radius: 0
 }
+input:invalid {
+  box-shadow: none
+}
+[type=checkbox],
+[type=file],
+[type=image],
+[type=radio],
+[type=range] {
+  outline-offset: 2px;
+  margin-top: 4px
+}
+[type=checkbox]:active,
+[type=checkbox]:focus,
+[type=file]:active,
+[type=file]:focus,
+[type=image]:active,
+[type=image]:focus,
+[type=radio]:active,
+[type=radio]:focus,
+[type=range]:active,
+[type=range]:focus {
+  color: #fff;
+  outline-color: #3079ed
+}
+[type=checkbox] {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle
+}
+[type=date]::-webkit-input-placeholder,
+[type=datetime-local]::-webkit-input-placeholder,
+[type=email]::-webkit-input-placeholder,
+[type=month]::-webkit-input-placeholder,
+[type=number]::-webkit-input-placeholder,
+[type=password]::-webkit-input-placeholder,
+[type=search]::-webkit-input-placeholder,
+[type=tel]::-webkit-input-placeholder,
 [type=text]::-webkit-input-placeholder,
+[type=time]::-webkit-input-placeholder,
+[type=url]::-webkit-input-placeholder,
+[type=week]::-webkit-input-placeholder,
 textarea::-webkit-input-placeholder {
   color: #777
 }
+[type=date]:-moz-placeholder,
+[type=datetime-local]:-moz-placeholder,
+[type=email]:-moz-placeholder,
+[type=month]:-moz-placeholder,
+[type=number]:-moz-placeholder,
+[type=password]:-moz-placeholder,
+[type=search]:-moz-placeholder,
+[type=tel]:-moz-placeholder,
 [type=text]:-moz-placeholder,
+[type=time]:-moz-placeholder,
+[type=url]:-moz-placeholder,
+[type=week]:-moz-placeholder,
 textarea:-moz-placeholder {
   color: #777;
   opacity: 1
 }
+[type=date]::-moz-placeholder,
+[type=datetime-local]::-moz-placeholder,
+[type=email]::-moz-placeholder,
+[type=month]::-moz-placeholder,
+[type=number]::-moz-placeholder,
+[type=password]::-moz-placeholder,
+[type=search]::-moz-placeholder,
+[type=tel]::-moz-placeholder,
 [type=text]::-moz-placeholder,
+[type=time]::-moz-placeholder,
+[type=url]::-moz-placeholder,
+[type=week]::-moz-placeholder,
 textarea::-moz-placeholder {
   color: #777;
   opacity: 1
 }
+[type=date]:-ms-input-placeholder,
+[type=datetime-local]:-ms-input-placeholder,
+[type=email]:-ms-input-placeholder,
+[type=month]:-ms-input-placeholder,
+[type=number]:-ms-input-placeholder,
+[type=password]:-ms-input-placeholder,
+[type=search]:-ms-input-placeholder,
+[type=tel]:-ms-input-placeholder,
 [type=text]:-ms-input-placeholder,
+[type=time]:-ms-input-placeholder,
+[type=url]:-ms-input-placeholder,
+[type=week]:-ms-input-placeholder,
 textarea:-ms-input-placeholder {
   color: #777
 }
+[type=date]::placeholder,
+[type=datetime-local]::placeholder,
+[type=email]::placeholder,
+[type=month]::placeholder,
+[type=number]::placeholder,
+[type=password]::placeholder,
+[type=search]::placeholder,
+[type=tel]::placeholder,
 [type=text]::placeholder,
+[type=time]::placeholder,
+[type=url]::placeholder,
+[type=week]::placeholder,
 textarea::placeholder {
   color: #777;
   color: var(--color-casual-text)
 }
+[type=date],
+[type=datetime-local],
+[type=email],
+[type=month],
+[type=number],
+[type=password],
+[type=search],
+[type=tel],
 [type=text],
+[type=time],
+[type=url],
+[type=week],
 textarea {
+  padding: .45em 8px;
   color: #111;
   color: var(--color-text);
   background-color: #f8fbf8;
   background-color: var(--color-fill)
 }
-input {
-  -moz-box-sizing: content-box;
-  -webkit-box-sizing: content-box;
-  box-sizing: content-box;
-  height: 1em;
-  font-size: 1em;
-  -khtml-border-radius: 0;
-  -webkit-border-radius: 0;
-  -moz-border-radius: 0;
-  border-radius: 0;
+[type=date]:invalid::-webkit-input-placeholder,
+[type=datetime-local]:invalid::-webkit-input-placeholder,
+[type=email]:invalid::-webkit-input-placeholder,
+[type=month]:invalid::-webkit-input-placeholder,
+[type=number]:invalid::-webkit-input-placeholder,
+[type=password]:invalid::-webkit-input-placeholder,
+[type=search]:invalid::-webkit-input-placeholder,
+[type=tel]:invalid::-webkit-input-placeholder,
+[type=text]:invalid::-webkit-input-placeholder,
+[type=time]:invalid::-webkit-input-placeholder,
+[type=url]:invalid::-webkit-input-placeholder,
+[type=week]:invalid::-webkit-input-placeholder,
+textarea:invalid::-webkit-input-placeholder {
+  color: red
+}
+[type=date]:invalid:-moz-placeholder,
+[type=datetime-local]:invalid:-moz-placeholder,
+[type=email]:invalid:-moz-placeholder,
+[type=month]:invalid:-moz-placeholder,
+[type=number]:invalid:-moz-placeholder,
+[type=password]:invalid:-moz-placeholder,
+[type=search]:invalid:-moz-placeholder,
+[type=tel]:invalid:-moz-placeholder,
+[type=text]:invalid:-moz-placeholder,
+[type=time]:invalid:-moz-placeholder,
+[type=url]:invalid:-moz-placeholder,
+[type=week]:invalid:-moz-placeholder,
+textarea:invalid:-moz-placeholder {
+  color: red;
+  opacity: 1
+}
+[type=date]:invalid::-moz-placeholder,
+[type=datetime-local]:invalid::-moz-placeholder,
+[type=email]:invalid::-moz-placeholder,
+[type=month]:invalid::-moz-placeholder,
+[type=number]:invalid::-moz-placeholder,
+[type=password]:invalid::-moz-placeholder,
+[type=search]:invalid::-moz-placeholder,
+[type=tel]:invalid::-moz-placeholder,
+[type=text]:invalid::-moz-placeholder,
+[type=time]:invalid::-moz-placeholder,
+[type=url]:invalid::-moz-placeholder,
+[type=week]:invalid::-moz-placeholder,
+textarea:invalid::-moz-placeholder {
+  color: red;
+  opacity: 1
+}
+[type=date]:invalid:-ms-input-placeholder,
+[type=datetime-local]:invalid:-ms-input-placeholder,
+[type=email]:invalid:-ms-input-placeholder,
+[type=month]:invalid:-ms-input-placeholder,
+[type=number]:invalid:-ms-input-placeholder,
+[type=password]:invalid:-ms-input-placeholder,
+[type=search]:invalid:-ms-input-placeholder,
+[type=tel]:invalid:-ms-input-placeholder,
+[type=text]:invalid:-ms-input-placeholder,
+[type=time]:invalid:-ms-input-placeholder,
+[type=url]:invalid:-ms-input-placeholder,
+[type=week]:invalid:-ms-input-placeholder,
+textarea:invalid:-ms-input-placeholder {
+  color: red
+}
+[type=date]:invalid::placeholder,
+[type=datetime-local]:invalid::placeholder,
+[type=email]:invalid::placeholder,
+[type=month]:invalid::placeholder,
+[type=number]:invalid::placeholder,
+[type=password]:invalid::placeholder,
+[type=search]:invalid::placeholder,
+[type=tel]:invalid::placeholder,
+[type=text]:invalid::placeholder,
+[type=time]:invalid::placeholder,
+[type=url]:invalid::placeholder,
+[type=week]:invalid::placeholder,
+textarea:invalid::placeholder {
+  color: red
+}
+[type=date],
+[type=datetime-local],
+[type=email],
+[type=month],
+[type=number],
+[type=password],
+[type=search],
+[type=tel],
+[type=text],
+[type=time],
+[type=url],
+[type=week] {
+  height: 1em
+}
+[type=email],
+[type=password],
+[type=search],
+[type=tel],
+[type=text] {
   -webkit-appearance: none;
   appearance: none
 }
-small,
-sub,
-sup {
-  font-size: 75%
+[type=file]::file-selector-button {
+  font-family: inherit;
+  height: 1em;
+  line-height: 1;
+  padding: .45em 1em;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #111;
+  color: var(--color-text);
+  background: #d0d0d0;
+  background: var(--color-casual-fill);
+  -moz-box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+  border-color: #d0d0d0;
+  border-color: var(--color-casual-fill);
+  border-style: solid;
+  vertical-align: middle;
+  margin-inline-end: .5em
 }
-a:active,
-a:focus,
-button:active,
-button:focus,
-input:active,
-input:focus,
-textarea:active,
-textarea:focus {
-  outline: transparent solid 2px
+[type=file] {
+  padding: .45em 0
 }
-::-moz-focus-inner {
-  border: 0
+[type=file]::file-selector-button:hover {
+  text-decoration: underline
 }
-[type=submit]:focus {
-  outline-offset: -2px
+[type=number]:focus-visible {
+  outline-color: #3079ed
+}
+[type=number]:focus-visible::selection {
+  background: #3079ed
+}
+[type=search]:not(:focus,:active)::-webkit-search-cancel-button {
+  display: none
 }
 [type=submit]::-webkit-search-decoration {
   display: none
 }
-[type=submit] {
-  color: #111;
-  color: var(--color-text);
-  background: var(--color-casual-fill)
-}
 p {
   line-height: 1.9
 }
+.ABody form,
 .AMeta,
 blockquote,
 pre {
@@ -371,11 +877,24 @@ q[cite],
 q[title] {
   border-bottom: 1px dotted
 }
-a,
-blockquote tbody th,
-blockquote tbody th[colspan]:after,
-hr {
-  border-color: transparent
+.AMeta,
+.BlogArchive a,
+.Comment p,
+.Label a,
+.Pager,
+.RichLink a,
+.SocialBtns,
+.tl thead th,
+hr,
+tbody th,
+tbody th[colspan]:after,
+th,
+th[colspan]:after {
+  border-width: 0 0 1px
+}
+.Magazine-main,
+h5 {
+  border-width: 0 0 0 .5em
 }
 h5,
 h6 {
@@ -387,8 +906,20 @@ h6 {
 table {
   border-width: 1px 0 0
 }
+.Cover h2,
+.aa,
+kbd {
+  border-width: 1px
+}
+small {
+  font-size: 75%
+}
+select {
+  font-size: 1em
+}
 sub,
 sup {
+  font-size: 75%;
   line-height: 0;
   vertical-align: baseline
 }
@@ -402,7 +933,12 @@ sup {
 .r {
   text-align: right
 }
-.c {
+.Attribution,
+.CmtForm,
+.Pager-top,
+.c,
+.caption,
+.icoLinks [href]:before {
   text-align: center
 }
 textarea {
@@ -450,8 +986,8 @@ em {
 }
 hr {
   margin: 2em;
-  border-width: 0 0 1px;
   height: 1.5px;
+  border-color: transparent;
   background: -webkit-gradient(linear,left top,right top,color-stop(0,transparent),color-stop(50%,#111),color-stop(100%,transparent));
   background: -webkit-linear-gradient(left,transparent 0,#111 50%,transparent 100%);
   background: -moz-linear-gradient(left,transparent 0,#111 50%,transparent 100%);
@@ -512,9 +1048,10 @@ strong {
 .lS,body[n0]:nth-child(n0) {
   width: 30%;
   float: right;
-  display: block
+  display: block;
+  overflow: visible
 }
-
+.commonForm-send :last-child,
 .note .box,
 .note blockquote,
 .note dl,
@@ -525,6 +1062,7 @@ strong {
 .note ul {
   margin-right: 0
 }
+
 .lMi,
 .lMz,body[n0]:nth-child(n0) {
   margin-right: 0
@@ -541,184 +1079,33 @@ strong {
 #lH .lSi {
   padding-bottom: 1em
 }
-:link,
-:visited {
-  background-color: transparent
+.commonForm-pair > label,
+.commonForm-pair > legend {
+  float: left;
+  width: 40%;
+  text-align: right;
+  display: block
 }
-.aBodyRoot :link,
-.aBodyRoot :visited,
-.aBodyRoot a:focus:hover,
-:link:hover,
-:visited:hover,
-a:active,
-a:focus:hover,
-input.btn:hover {
-  text-decoration: underline
+.Cover img,
+.commonForm-wrap .lineinput,
+.commonForm-wrap select,
+.commonForm-wrap textarea {
+  width: 100%
 }
-:link,
-:link *,
-:visited,
-:visited * {
-  -webkit-transition: .3s ease-in;
-  -moz-transition: background-color .3s ease-in,color .3s ease-in,border-color .3s ease-in;
-  -o-transition: background-color .3s ease-in,color .3s ease-in,border-color .3s ease-in;
-  transition: background-color .3s ease-in,color .3s ease-in,border-color .3s ease-in
-}
-.baseColor :link .RichLink-meta,
-.baseColor :visited .RichLink-meta,
-a {
-  color: #777;
-  color: var(--color-casual-text)
-}
-.tl thead tr :link,
-:link,
-blockquote .tl tbody tr th :link {
-  color: #24c;
-  color: var(--color-link)
-}
-:visited:hover {
-  color: #515;
-  color: var(--color-visited-hover);
-  border-color: #515;
-  border-color: var(--color-visited-hover)
-}
-.ADesc,
-.ribbon .AHead,
-.ribbon .BreadcrumbList,
-.ribbon a,
-:link .RichLink-meta,
-:visited .RichLink-meta {
-  color: #bbb
-}
-.aa :link,
-.prettyprint :link,
-.ribbon :link,
-thead :link {
-  color: #bbe
-}
-a:active,
-a:active *,
-a:focus,
-a:focus * {
-  color: #fff!important
-}
-.ribbon .AHead h1,
-.ribbon :visited,
-.tl tbody :hover th :link,
-.tl tbody :hover th :visited,
-blockquote:target:after,
-tbody :hover th :link,
-tbody :hover th :visited {
-  color: #fff
-}
-.aa :link:hover,
-.prettyprint :link:hover,
-.ribbon :link:hover {
-  color: #3079ed;
-  border-color: #3079ed
-}
-.aa :visited:hover,
-.prettyprint :visited:hover,
-.ribbon :visited:hover {
-  color: #c8e;
-  border-color: #c8e
-}
-.AHead-labels a,
-.SocialBtns a,
-.Subscribe a,
-.btn {
-  display: inline-block;
-  line-height: 1;
-  padding: .45em 1em;
-  vertical-align: top;
-  border-width: 2px;
-  cursor: pointer;
-  text-align: center
-}
-.Magazine-main,
-h5 {
-  border-width: 0 0 0 .5em
-}
-.AHead-labels a:active,
-.AHead-labels a:focus,
-.SocialBtns a:active,
-.SocialBtns a:focus,
-.Subscribe a:active,
-.Subscribe a:focus,
-.btn:active,
-.btn:focus {
-  border-color: #3079ed;
-  border-color: var(--color-accent);
-  color: #3079ed;
-  color: var(--color-accent);
-  outline: 0;
-  border-style: dotted
-}
-.AHead-labels :link,
-.btn:link {
-  background: #bbe;
-  border-color: #bbe;
-  color: #1a1a1a
-}
-.btn:visited {
-  background: #1a1a1a;
-  border-color: #fff;
-  color: #fff
-}
-.AHead-labels :active,
-.AHead-labels :focus,
-.Subscribe .atom:active,
-.Subscribe .atom:focus,
-.Subscribe .fl:active,
-.Subscribe .fl:focus,
-.Subscribe .rss:active,
-.Subscribe .rss:focus,
-.Subscribe .stm:active,
-.Subscribe .stm:focus,
-.btn:active,
-.btn:focus {
-  border-color: #1a1a1a
-}
-.baseColor .btn:link {
-  background: #24c;
-  border-color: #24c;
-  color: #f8fbf8
-}
-.baseColor .btn:visited {
-  background: #f8fbf8;
-  border-color: #111;
-  color: #111
-}
-.SocialBtns .hb:active,
-.SocialBtns .hb:focus,
-.SocialBtns .ln:active,
-.SocialBtns .ln:focus,
-.SocialBtns .pk:active,
-.SocialBtns .pk:focus,
-.SocialBtns .tw:active,
-.SocialBtns .tw:focus,
-.baseColor .btn:active,
-.baseColor .btn:focus,
-.medal,
-tbody th {
-  border-color: #f8fbf8
+.commonForm-pair > label {
+  margin: 2px 0;
+  padding: .45em 0
 }
 .commonForm-pair {
   margin-bottom: 1em
 }
-.commonForm label {
-  float: left;
-  width: 7em;
-  padding: .45em 0;
-  display: block
-}
-.Cover img,
-.commonForm-wrap * {
-  width: 100%
-}
 .commonForm-wrap {
   display: block;
-  margin: 0 20px 0 8em
+  margin: 0 20px 0 40%;
+  padding-left: 1em
+}
+.commonForm-wrap label {
+  margin-left: .5em
 }
 .mspacer,
 .note,
@@ -789,6 +1176,7 @@ th {
 }
 .Magazine-date,
 .Magazine-main,
+.Pager span,
 .tl th,
 tbody th {
   vertical-align: top
@@ -820,27 +1208,38 @@ kbd {
 }
 .AHead-labels a,
 .SocialBtns a,
-.Subscribe a,
-dl blockquote,
-dl dl,
-dl p,
-dl pre,
-dl table,
-li blockquote,
-li dl,
-li p,
-li pre,
-li table,
-tr blockquote,
-tr dl,
-tr p,
-tr pre {
+.Subscribe a {
+  line-height: 1;
+  padding: .45em 1em;
+  overflow: hidden;
+  vertical-align: top;
+  color: #111;
+  color: var(--color-text);
+  background: #d0d0d0;
+  background: var(--color-casual-fill);
   margin: 0 0 .5em
+}
+.AHead-labels :link {
+  background: #bbe;
+  border-color: #bbe;
+  color: #1a1a1a
 }
 .AHead-labels :visited {
   background: #1a1a1a;
   border-color: #bbb;
   color: #bbb
+}
+.AHead-labels :active,
+.AHead-labels :focus,
+.Subscribe .atom:active,
+.Subscribe .atom:focus,
+.Subscribe .fl:active,
+.Subscribe .fl:focus,
+.Subscribe .rss:active,
+.Subscribe .rss:focus,
+.Subscribe .stm:active,
+.Subscribe .stm:focus {
+  border-color: #1a1a1a
 }
 .AHead-labels :link:hover {
   border-color: #bbe;
@@ -848,8 +1247,7 @@ tr pre {
 }
 .Attribution,
 .CmtForm {
-  padding: 1em 0;
-  text-align: center
+  padding: 1em 0
 }
 .Attribution small {
   font-size: .875em
@@ -870,8 +1268,11 @@ blockquote tbody th :link:hover {
   color: #f8fbf8;
   color: var(--color-fill)
 }
-.BlogArchive a {
-  border-width: 0 0 1px;
+.BlogArchive a,
+.box dl,
+.box ol,
+.box p,
+.box ul {
   margin: 0 0 1em
 }
 .BreadcrumbList {
@@ -894,7 +1295,6 @@ blockquote tbody th :link:hover {
 }
 .Comment p {
   padding: 0 3% .5em;
-  border-width: 0 0 1px;
   margin-top: 0
 }
 .Cover {
@@ -915,22 +1315,9 @@ blockquote tbody th :link:hover {
   background: var(--color-accent);
   border-color: #3079ed;
   border-color: var(--color-accent);
-  border-width: 1px;
   color: #f8fbf8;
   font-size: .825em;
   padding: .6em
-}
-.AMeta,
-.Label a,
-.Pager,
-.RichLink a,
-.SocialBtns,
-.tl thead th,
-tbody th,
-tbody th[colspan]:after,
-th,
-th[colspan]:after {
-  border-width: 0 0 1px
 }
 .Cover h3 {
   font-size: 1.33em;
@@ -1062,9 +1449,17 @@ kbd {
   padding-left: 1.5em;
   display: table-cell
 }
-.aa,
-kbd {
-  border-width: 1px
+.SocialBtns .hb:active,
+.SocialBtns .hb:focus,
+.SocialBtns .ln:active,
+.SocialBtns .ln:focus,
+.SocialBtns .pk:active,
+.SocialBtns .pk:focus,
+.SocialBtns .tw:active,
+.SocialBtns .tw:focus,
+.medal,
+tbody th {
+  border-color: #f8fbf8
 }
 .Magazine h3 {
   font-weight: 700;
@@ -1128,6 +1523,11 @@ dt {
 .baseColor .RichLink-meta {
   color: #d0d0d0;
   color: var(--color-casual-fill)
+}
+.baseColor :link .RichLink-meta,
+.baseColor :visited .RichLink-meta {
+  color: #777;
+  color: var(--color-casual-text)
 }
 .RichLink h3 {
   font-size: 1.5em;
@@ -1211,6 +1611,23 @@ pre code {
   width: 100%;
   left: -22px
 }
+.Search-txt:invalid::-webkit-input-placeholder {
+  color: #777
+}
+.Search-txt:invalid:-moz-placeholder {
+  color: #777;
+  opacity: 1
+}
+.Search-txt:invalid::-moz-placeholder {
+  color: #777;
+  opacity: 1
+}
+.Search-txt:invalid:-ms-input-placeholder {
+  color: #777
+}
+.Search-txt:invalid::placeholder {
+  color: #777
+}
 .Search-txt:invalid {
   color: #777
 }
@@ -1220,13 +1637,10 @@ pre code {
   z-index: 1
 }
 .Search .btn {
-  white-space: pre;
   padding-left: 0;
   padding-right: 0;
   width: 3em;
-  right: -3em;
-  overflow: hidden;
-  text-overflow: ellipsis
+  right: -3em
 }
 .SearchResult {
   margin-bottom: 2em
@@ -1257,10 +1671,6 @@ pre code {
 .Header h1,
 .h1 {
   display: inline
-}
-.ABody h2,
-.ABody h3 {
-  padding: 1.4em 0 .6em
 }
 .Subscribe .atom:link {
   background: #dd6502;
@@ -1307,6 +1717,11 @@ pre code {
   color: var(--color-fill);
   padding: 1em 0
 }
+.aBodyRoot :link,
+.aBodyRoot :visited,
+.aBodyRoot a:focus:hover {
+  text-decoration: underline
+}
 .aBodyRoot :visited,
 .tl thead tr :visited,
 blockquote .tl tbody tr th :visited {
@@ -1323,10 +1738,23 @@ blockquote .tl tbody tr th :visited {
   border-color: #0a0809;
   background: #0a0809
 }
+.aa :link,
+.prettyprint :link,
+thead :link {
+  color: #bbe;
+  color: var(--color-link)
+}
 .aBodyRoot thead :visited,
 .aa :visited,
 .prettyprint :visited {
-  color: #eae
+  color: #eae;
+  color: var(--color-visited)
+}
+.aBodyRoot thead :visited:hover,
+.aa :visited:hover,
+.prettyprint :visited:hover {
+  color: #c8e;
+  color: var(--color-visited-hover)
 }
 .aa,
 .aa code,
@@ -1337,20 +1765,11 @@ blockquote .tl tbody tr th :visited {
 .wn:after {
   color: red!important
 }
-.caption {
-  display: block;
-  text-align: center;
-  font-size: .875em;
-  max-width: 100%
-}
 .box {
   margin: 1em 1em 0
 }
 .box > p:first-of-type {
   margin-top: -.225em
-}
-.box > p:first-of-type kbd {
-  margin-top: .225em
 }
 
 tr .box > p:first-of-type {
@@ -1359,14 +1778,11 @@ tr .box > p:first-of-type {
 .box > p:first-of-type,body[n0]:nth-child(n0) {
   margin-top: auto
 }
+.box > p:first-of-type kbd {
+  margin-top: .225em
+}
 tr .box > p:first-of-type rt {
   padding-top: 0
-}
-.box dl,
-.box ol,
-.box p,
-.box ul {
-  margin: 0 0 1em
 }
 .box ol,
 .box ul {
@@ -1378,14 +1794,19 @@ tr .box > p:first-of-type rt {
   margin: 0 1em 1em 0;
   max-width: 100%
 }
-.box .caption {
-  float: left;
-  margin: 0 1.143em 1.143em 0
+.caption {
+  display: block;
+  font-size: .875em;
+  max-width: 100%
 }
 div .caption iframe,
 div .caption img {
-  margin: 0 0 .571em;
+  margin: 0 auto .571em;
   float: none
+}
+.box .caption {
+  float: left;
+  margin: 0 1.143em 1.143em 0
 }
 code,
 var {
@@ -1403,10 +1824,6 @@ thead var {
   background: var(--color-casual-fill);
   color: #111;
   color: var(--color-text)
-}
-.ABody h2,
-thead :link:hover {
-  color: #3079ed
 }
 blockquote .tl tr code,
 blockquote .tl tr var,
@@ -1442,6 +1859,22 @@ tr ul {
   margin-top: 0;
   margin-bottom: .5em
 }
+dl blockquote,
+dl dl,
+dl p,
+dl pre,
+dl table,
+li blockquote,
+li dl,
+li p,
+li pre,
+li table,
+tr blockquote,
+tr dl,
+tr p,
+tr pre {
+  margin: 0 0 .5em
+}
 dl blockquote p,
 li blockquote p,
 tr blockquote p {
@@ -1460,6 +1893,10 @@ li ul {
   -webkit-column-count: 1;
   -moz-column-count: 1;
   column-count: 1
+}
+.ABody h2,
+.ABody h3 {
+  padding: 1.4em 0 .6em
 }
 .ABody h1 {
   margin: 0 0 3em;
@@ -1502,18 +1939,10 @@ h2:after {
 }
 .ABody h2 {
   margin: 2em 0 1em;
+  color: #3079ed;
   color: var(--color-accent);
   font-size: 1.5em;
   border-width: .2em 0 0
-}
-.ABody h2,
-.ABody h2 *,
-.tl tbody :hover td,
-.tl tbody :hover td:before,
-.tl tbody :hover th,
-tbody :hover td[colspan]:after {
-  border-color: #3079ed;
-  border-color: var(--color-accent)
 }
 .ABody h3 {
   margin: 2.4em 0 1.2em;
@@ -1570,7 +1999,6 @@ li :target {
   position: relative;
   left: -.5em;
   width: 1em;
-  text-align: center;
   text-decoration: none;
   display: inline-block;
   height: 1.2em;
@@ -1603,7 +2031,6 @@ kbd {
   -webkit-border-radius: 3px;
   -moz-border-radius: 3px;
   border-radius: 3px;
-  cursor: pointer;
   letter-spacing: -1px;
   padding: 0 .4em;
   margin: 0 .1em
@@ -1685,9 +2112,6 @@ tfoot th {
 tfoot td {
   border-width: 2px .5em 0
 }
-.aBodyRoot thead :visited:hover {
-  color: #c8e
-}
 tfoot td,
 tfoot th {
   border-color: #d0d0d0 transparent;
@@ -1706,6 +2130,10 @@ blockquote thead td[colspan]:after,
 blockquote thead th[colspan]:after {
   border-color: #777;
   border-color: var(--color-casual-text)
+}
+blockquote tbody th,
+blockquote tbody th[colspan]:after {
+  border-color: transparent
 }
 blockquote thead td,
 blockquote thead th {
@@ -1817,15 +2245,13 @@ tbody :hover td {
 }
 .Pager span {
   display: table-cell;
-  width: 33%;
-  vertical-align: middle
+  width: 33%
 }
 .Pager-next {
   padding: 1.5em 0
 }
 .Pager-top {
-  padding: 1.5em .5em;
-  text-align: center
+  padding: 1.5em .5em
 }
 .Pager-prev {
   padding: 1.5em 0;
@@ -1938,10 +2364,11 @@ blockquote:before {
   font-size: .875em
 }
 blockquote:after {
+  color: #777;
+  color: var(--color-casual-text);
   display: block;
   font-size: .875em;
-  text-align: right;
-  color: #777
+  text-align: right
 }
 @-moz-document url-prefix() {
   .Cover h3,
@@ -1970,10 +2397,10 @@ blockquote[cite]:after {
   content: attr(cite)
 }
 .prettyprint {
-  border-width: 1px;
-  border-color: #777;
   background: #111;
-  color: #f8fbf8
+  border-color: #777;
+  color: #f8fbf8;
+  border-width: 1px
 }
 #lE,
 #lF {
@@ -1982,9 +2409,6 @@ blockquote[cite]:after {
 .prettyprint code {
   font-size: .875em;
   color: #f8fbf8
-}
-.lS,body[n0]:nth-child(n0) {
-  overflow: visible
 }
 @media all and (min-width:0\-) {
   :link,
@@ -2525,6 +2949,7 @@ only screen and (max-width:953px) {
   img {
     max-width: 94%
   }
+  .ABody form,
   .AMeta,
   pre {
     padding: 1em 3%
@@ -2558,15 +2983,9 @@ only screen and (max-width:953px) {
   .Cover {
     margin: 2em auto
   }
-  .box {
-    margin: 1em 0 0
-  }
   .box iframe,
   .box img {
     margin: 0 1em 1em 3%
-  }
-  .box .caption {
-    margin: 0 1.143em 1.143em 3%
   }
   .ABody h1,
   .ABody h2,
@@ -2582,8 +3001,8 @@ only screen and (max-width:953px) {
     margin-right: 3%
   }
 }
-@media handheld and (prefers-color-scheme:dark),
-tv and (prefers-color-scheme:dark),
+@media handheld,
+tv,
 only screen and (max-width:953px) and (prefers-color-scheme:dark) {
   #lB .lS {
     background: #111
@@ -2613,6 +3032,7 @@ only screen and (max-width:740px) {
   img {
     max-width: 96%
   }
+  .ABody form,
   .AMeta,
   pre {
     padding: 1em 2%
@@ -2642,6 +3062,13 @@ only screen and (max-width:740px) {
   }
   #lB .lS {
     padding-bottom: 2em
+  }
+  .commonForm-pair > label,
+  .commonForm-pair > legend {
+    width: 7em
+  }
+  .commonForm-wrap {
+    margin-left: 7em
   }
   .Cover {
     max-width: 400px
@@ -2774,10 +3201,6 @@ only screen and (max-width:479px) {
   ul {
     margin: 1em 1%
   }
-  .AHead,
-  .AHead h1 {
-    text-align: center
-  }
   iframe,
   img {
     max-width: 98%
@@ -2785,6 +3208,7 @@ only screen and (max-width:479px) {
   p {
     line-height: 1.6
   }
+  .ABody form,
   .AMeta,
   pre {
     padding: 1em 1%
@@ -2800,12 +3224,23 @@ only screen and (max-width:479px) {
   .lXi {
     padding: 0 1%
   }
-  .commonForm label {
+  .commonForm-pair > label {
+    padding: 0;
+    margin: 0
+  }
+  .commonForm-pair > label,
+  .commonForm-pair > legend {
     float: none;
-    width: auto
+    width: auto;
+    text-align: left
+  }
+  .AHead,
+  .AHead h1 {
+    text-align: center
   }
   .commonForm-wrap {
-    margin-left: 0
+    margin-left: 0;
+    padding-left: 0
   }
   .AHead h1 {
     font-size: 1.5em
@@ -2827,14 +3262,14 @@ only screen and (max-width:479px) {
   .h1 {
     font-size: 1.2em
   }
+  .box > p:first-of-type {
+    margin-top: -.15em
+  }
   .box dl,
   .box ol,
   .box p,
   .box ul {
     margin: 0 1% 1em
-  }
-  .box > p:first-of-type {
-    margin-top: -.15em
   }
   .box iframe,
   .box img {
@@ -2974,58 +3409,59 @@ only screen and (max-width:240px) {
   ul {
     margin: 1em 0
   }
-  .AHead,
-  .BreadcrumbList,
-  .Cover-meta,
-  .baseColor :link .RichLink-meta,
-  .baseColor :visited .RichLink-meta,
-  a,
-  h6 {
-    color: #bbb
-  }
   body {
     font-size: .75em;
     color: #eee
   }
-  iframe,
-  img {
-    max-width: 100%
-  }
-  [type=text]::-webkit-input-placeholder,
-  textarea::-webkit-input-placeholder {
+  a {
     color: #bbb
   }
-  [type=text]:-moz-placeholder,
-  textarea:-moz-placeholder {
-    color: #bbb
+  .tl thead tr :link,
+  :link,
+  blockquote .tl tbody tr th :link {
+    color: #bbe
   }
-  [type=text]::-moz-placeholder,
-  textarea::-moz-placeholder {
-    color: #bbb
+  .AHead h1,
+  .AHead-labels a,
+  .tl tbody th,
+  .tl thead td,
+  .tl thead th,
+  :visited,
+  a.btn:visited,
+  blockquote pre code,
+  btn:link {
+    color: #eee
   }
-  [type=text]:-ms-input-placeholder,
-  textarea:-ms-input-placeholder {
-    color: #bbb
+  :visited:hover {
+    color: #c8e;
+    border-color: #c8e
   }
-  [type=text]::placeholder,
-  textarea::placeholder {
-    color: #bbb
-  }
-  [type=text],
-  textarea {
-    color: #eee;
-    background-color: #000
-  }
-  [type=submit] {
+  .SocialBtns a,
+  .Subscribe a,
+  [type=button],
+  [type=reset],
+  [type=submit],
+  a.btn,
+  button {
     color: #eee;
     background: #333
   }
-  p {
-    line-height: 1.4
+  .AHead-labels a:active,
+  .AHead-labels a:focus,
+  .SocialBtns a:active,
+  .SocialBtns a:focus,
+  .Subscribe a:active,
+  .Subscribe a:focus,
+  .tl tbody td:after,
+  a.btn:active,
+  a.btn:focus,
+  tbody th {
+    border-color: #111
   }
-  .AMeta,
-  pre {
-    padding: 1em 2px
+  a.btn:link:hover,
+  a.btn:visited:hover {
+    color: #eee;
+    border-color: #333
   }
   *,
   .tl tbody td:before,
@@ -3034,9 +3470,27 @@ only screen and (max-width:240px) {
   .tl tfoot th,
   .tl thead td,
   .tl thead th,
+  [type=button],
+  [type=date],
+  [type=datetime-local],
+  [type=email],
+  [type=month],
+  [type=number],
+  [type=password],
+  [type=reset],
+  [type=search],
+  [type=submit],
+  [type=tel],
+  [type=text],
+  [type=time],
+  [type=url],
+  [type=week],
   blockquote .tl tbody td:after,
+  button,
   code,
+  select,
   table,
+  textarea,
   thead td,
   thead th,
   var {
@@ -3049,6 +3503,124 @@ only screen and (max-width:240px) {
   h4,
   kbd {
     border-color: #eee
+  }
+  [type=button]:active,
+  [type=button]:focus,
+  [type=reset]:active,
+  [type=reset]:focus,
+  [type=submit]:active,
+  [type=submit]:focus,
+  button:active,
+  button:focus {
+    border-color: #111!important
+  }
+  iframe,
+  img {
+    max-width: 100%
+  }
+  [type=date]::-webkit-input-placeholder,
+  [type=datetime-local]::-webkit-input-placeholder,
+  [type=email]::-webkit-input-placeholder,
+  [type=month]::-webkit-input-placeholder,
+  [type=number]::-webkit-input-placeholder,
+  [type=password]::-webkit-input-placeholder,
+  [type=search]::-webkit-input-placeholder,
+  [type=tel]::-webkit-input-placeholder,
+  [type=text]::-webkit-input-placeholder,
+  [type=time]::-webkit-input-placeholder,
+  [type=url]::-webkit-input-placeholder,
+  [type=week]::-webkit-input-placeholder,
+  textarea::-webkit-input-placeholder {
+    color: #bbb
+  }
+  [type=date]:-moz-placeholder,
+  [type=datetime-local]:-moz-placeholder,
+  [type=email]:-moz-placeholder,
+  [type=month]:-moz-placeholder,
+  [type=number]:-moz-placeholder,
+  [type=password]:-moz-placeholder,
+  [type=search]:-moz-placeholder,
+  [type=tel]:-moz-placeholder,
+  [type=text]:-moz-placeholder,
+  [type=time]:-moz-placeholder,
+  [type=url]:-moz-placeholder,
+  [type=week]:-moz-placeholder,
+  textarea:-moz-placeholder {
+    color: #bbb
+  }
+  [type=date]::-moz-placeholder,
+  [type=datetime-local]::-moz-placeholder,
+  [type=email]::-moz-placeholder,
+  [type=month]::-moz-placeholder,
+  [type=number]::-moz-placeholder,
+  [type=password]::-moz-placeholder,
+  [type=search]::-moz-placeholder,
+  [type=tel]::-moz-placeholder,
+  [type=text]::-moz-placeholder,
+  [type=time]::-moz-placeholder,
+  [type=url]::-moz-placeholder,
+  [type=week]::-moz-placeholder,
+  textarea::-moz-placeholder {
+    color: #bbb
+  }
+  [type=date]:-ms-input-placeholder,
+  [type=datetime-local]:-ms-input-placeholder,
+  [type=email]:-ms-input-placeholder,
+  [type=month]:-ms-input-placeholder,
+  [type=number]:-ms-input-placeholder,
+  [type=password]:-ms-input-placeholder,
+  [type=search]:-ms-input-placeholder,
+  [type=tel]:-ms-input-placeholder,
+  [type=text]:-ms-input-placeholder,
+  [type=time]:-ms-input-placeholder,
+  [type=url]:-ms-input-placeholder,
+  [type=week]:-ms-input-placeholder,
+  textarea:-ms-input-placeholder {
+    color: #bbb
+  }
+  [type=date]::placeholder,
+  [type=datetime-local]::placeholder,
+  [type=email]::placeholder,
+  [type=month]::placeholder,
+  [type=number]::placeholder,
+  [type=password]::placeholder,
+  [type=search]::placeholder,
+  [type=tel]::placeholder,
+  [type=text]::placeholder,
+  [type=time]::placeholder,
+  [type=url]::placeholder,
+  [type=week]::placeholder,
+  textarea::placeholder {
+    color: #bbb
+  }
+  [type=date],
+  [type=datetime-local],
+  [type=email],
+  [type=month],
+  [type=number],
+  [type=password],
+  [type=search],
+  [type=tel],
+  [type=text],
+  [type=time],
+  [type=url],
+  [type=week],
+  textarea {
+    color: #eee;
+    background-color: #111
+  }
+  [type=file]::file-selector-button {
+    color: #eee;
+    background: #333;
+    border-color: #333
+  }
+  p {
+    line-height: 1.4
+  }
+  .ABody form,
+  .AMeta,
+  pre {
+    padding: 1em 2px
   }
   .baseColor {
     background: #000
@@ -3063,18 +3635,16 @@ only screen and (max-width:240px) {
   .lXi {
     padding: 0
   }
-  .tl thead tr :link,
-  :link,
-  blockquote .tl tbody tr th :link {
-    color: #bbe
+  .mspacer {
+    margin: .6em 0!important
   }
-  .AHead h1,
-  .tl tbody th,
-  .tl thead td,
-  .tl thead th,
-  :visited,
-  blockquote pre code {
-    color: #eee
+  .AHead,
+  .BreadcrumbList,
+  .Cover-meta,
+  .baseColor :link .RichLink-meta,
+  .baseColor :visited .RichLink-meta,
+  h6 {
+    color: #bbb
   }
   .BlogArchive,
   .BlogArchive tbody :hover td,
@@ -3088,12 +3658,11 @@ only screen and (max-width:240px) {
   blockquote tbody th :link:hover {
     color: #111
   }
-  :visited:hover {
-    color: #c8e;
-    border-color: #c8e
-  }
-  .mspacer {
-    margin: .6em 0!important
+  .AHead-labels a,
+  code,
+  tbody th,
+  var {
+    background: #333
   }
   .LinkList a:not([href]),
   .RichLink-sep a:not([href]),
@@ -3110,11 +3679,6 @@ only screen and (max-width:240px) {
   thead th {
     background: #bbb;
     color: #111
-  }
-  code,
-  tbody th,
-  var {
-    background: #333
   }
   .LinkList :link:hover,
   .LinkList :visited:hover,
@@ -3158,8 +3722,7 @@ only screen and (max-width:240px) {
     padding-left: 0;
     padding-right: 0
   }
-  .SearchResult div div,
-  blockquote:after {
+  .SearchResult div div {
     margin: 0
   }
   .aBodyRoot :visited,
@@ -3171,14 +3734,14 @@ only screen and (max-width:240px) {
   .tl thead tr :visited:hover {
     color: #c8e
   }
+  .box > p:first-of-type {
+    margin-top: -.1em
+  }
   .box dl,
   .box ol,
   .box p,
   .box ul {
     margin: 0 0 1em
-  }
-  .box > p:first-of-type {
-    margin-top: -.1em
   }
   h4,
   h5,
@@ -3219,10 +3782,6 @@ only screen and (max-width:240px) {
   caption {
     margin: 1.5em 0 .7em
   }
-  .tl tbody td:after,
-  tbody th {
-    border-color: #111
-  }
   td {
     border-color: transparent transparent #333
   }
@@ -3257,6 +3816,10 @@ only screen and (max-width:240px) {
     color: #bbe;
     margin: 0 0 1.14em
   }
+  blockquote:after {
+    color: #bbb;
+    margin: 0
+  }
   blockquote {
     background-color: #333
   }
@@ -3267,30 +3830,28 @@ only screen and (max-width:240px) {
 @media handheld,
 only screen and (prefers-color-scheme:dark),
 only screen and (max-width:240px) {
-  img {
-    filter: brightness(85%)
-  }
-  :link img,
-  :visited img {
-    border-color: transparent
-  }
-  img:focus,
-  img:hover {
-    filter: none
-  }
+  .AHead-labels a,
+  .SocialBtns a,
+  .Subscribe a,
   .tl tbody th,
   .tl thead td,
   .tl thead th,
   .tl tr code,
   .tl tr var,
   :visited,
+  [type=button],
+  [type=reset],
   [type=submit],
-  [type=text],
+  a.btn,
+  a.btn:link:hover,
+  a.btn:visited,
+  a.btn:visited:hover,
   blockquote pre code,
   blockquote tbody th code,
   blockquote tbody th var,
   body,
-  textarea,
+  btn:link,
+  button,
   thead code,
   thead var {
     color: var(--color-text)
@@ -3302,6 +3863,8 @@ only screen and (max-width:240px) {
   .tl tfoot th,
   .tl thead td,
   .tl thead th,
+  a.btn:link:hover,
+  a.btn:visited:hover,
   blockquote .tl tbody td:after {
     border-color: var(--color-casual-fill)
   }
@@ -3311,14 +3874,56 @@ only screen and (max-width:240px) {
   thead th[colspan]:after {
     border-color: #333
   }
-  em {
-    background: #4e4e1f
+  img {
+    filter: brightness(85%)
   }
+  :link img,
+  :visited img {
+    border-color: transparent
+  }
+  img:focus,
+  img:hover {
+    filter: none
+  }
+  [type=date],
+  [type=datetime-local],
+  [type=email],
+  [type=month],
+  [type=number],
+  [type=password],
+  [type=search],
+  [type=tel],
+  [type=text],
+  [type=time],
+  [type=url],
+  [type=week],
+  textarea {
+    color: var(--color-text);
+    background-color: var(--color-fill)
+  }
+  [type=date]::-webkit-calendar-picker-indicator,
+  [type=datetime-local]::-webkit-calendar-picker-indicator,
+  [type=month]::-webkit-calendar-picker-indicator,
+  [type=time]::-webkit-calendar-picker-indicator,
+  [type=week]::-webkit-calendar-picker-indicator {
+    filter: invert(1)
+  }
+  [type=file]::file-selector-button {
+    color: var(--color-text);
+    border-color: var(--color-casual-fill)
+  }
+  input[type=number]::-webkit-inner-spin-button {
+    filter: invert(1)
+  }
+  .medal,
   blockquote th em,
   blockquote th strong,
   thead em,
   thead strong {
     color: #eee
+  }
+  em {
+    background: #4e4e1f
   }
   hr {
     background: -webkit-gradient(linear,left top,right top,color-stop(0,transparent),color-stop(50%,#fff),color-stop(100%,transparent));
@@ -3331,20 +3936,6 @@ only screen and (max-width:240px) {
   strong {
     background: #1c3a49
   }
-  .baseColor .btn:link {
-    background: #bbe;
-    border-color: #bbe;
-    color: #111
-  }
-  .baseColor .btn:visited {
-    background: #111;
-    border-color: #eee;
-    color: #eee
-  }
-  .baseColor .btn:active,
-  .baseColor .btn:focus {
-    border-color: #111
-  }
   .Cover h3 {
     background: #000;
     background: rgba(0,0,0,.75)
@@ -3354,8 +3945,7 @@ only screen and (max-width:240px) {
     background: var(--color-casual-text)
   }
   .medal {
-    background: #333;
-    color: #eee
+    background: #333
   }
   :link .medal,
   :visited .medal {
@@ -3373,16 +3963,16 @@ only screen and (max-width:240px) {
     color: #545454
   }
   thead :link {
-    color: #24c
-  }
-  thead :link:hover {
-    color: #3079ed
+    color: #24c;
+    color: var(--color-link)
   }
   .aBodyRoot thead :visited {
-    color: #717
+    color: #717;
+    color: var(--color-visited)
   }
   .aBodyRoot thead :visited:hover {
-    color: #515
+    color: #515;
+    color: var(--color-visited-hover)
   }
   blockquote td[colspan]:after,
   blockquote thead td[colspan]:after,
@@ -3425,19 +4015,34 @@ only screen and (max-width:240px) {
   blockquote pre {
     background: var(--color-fill)
   }
+  @-moz-document url-prefix() {
+    [type=number]::placeholder {
+      color: #444
+    }
+    [type=number] {
+      filter: invert(1);
+      color: #111;
+      background: #eee;
+      border-color: #ccc
+    }
+    [type=number]:focus-visible {
+      outline-color: #cf8612
+    }
+    [type=number]:focus-visible::selection {
+      background: #cf8612
+    }
+  }
 }
 @media all and (-webkit-min-device-pixel-ratio:0) {
-  body,
-  input,
-  textarea {
-    font-family: -apple-system,BlinkMacSystemFont,"Avenir Next",Avenir,"Open Sans","Helvetica Neue",Verdana,Roboto,"UD Digi Kyokasho NP-R",YuKyokasho,"游ゴシック体",YuGothic,"YuGothic M","ヒラギノ角ゴ ProN W3","Hiragino Kaku Gothic ProN","ヒラギノ角ゴ Pro W3","Hiragino Kaku Gothic Pro","メイリオ",Meiryo,"ＭＳ Ｐゴシック","MS PGothic","M+ 1p",sans-serif
+  [type=submit],
+  body {
+    font-family: "UD Digi Kyokasho NP-R",YuKyokasho,"Avenir Next",Avenir,Roboto,"Open Sans",Verdana,"メイリオ",Meiryo,"ヒラギノ角ゴ ProN W3","Hiragino Kaku Gothic ProN","ヒラギノ角ゴ Pro W3","Hiragino Kaku Gothic Pro","平成角ゴシック","Heisei Kaku Gothic","ＭＳ Ｐゴシック","MS PGothic","M+ 1p","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji","Noto Emoji",sans-serif
   }
 }
 @media all\0 {
-  body,
-  input,
-  textarea {
-    font-family: Verdana,Arial,"UD Digi Kyokasho NP-R",Meiryo,sans-serif
+  [type=submit],
+  body {
+    font-family: "UD Digi Kyokasho NP-R",Meiryo,Verdana,Arial,"Segoe UI Emoji","Segoe UI Symbol",sans-serif
   }
   .ABody h1,
   .ABody h2,
@@ -3472,6 +4077,16 @@ only screen and (max-width:240px) {
   :root {
     --color-text: #fff;
     --color-casual-fill: #adadad
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #jsSidebarFixer,
+  :link,
+  :link *,
+  :visited,
+  :visited *,
+  h2 {
+    transition: none
   }
 }
 @media print {
@@ -3528,25 +4143,47 @@ only screen and (max-width:240px) {
   ul {
     margin: 1em 0
   }
+  .ADesc,
+  .ribbon a {
+    color: #666
+  }
+  .aa :link,
+  .prettyprint :link,
+  .ribbon :link,
+  blockquote tbody th :link,
+  blockquote tbody th :link:hover,
+  thead :link {
+    color: #006
+  }
+  .aBodyRoot blockquote tbody th :visited,
+  .aBodyRoot blockquote tbody th :visited:hover,
+  .aBodyRoot thead :visited,
+  .aa :visited,
+  .prettyprint :visited,
+  .ribbon :visited {
+    color: #606
+  }
+  .AHead-labels,
+  .prettyprint code,
+  .ribbon,
+  .ribbon btn:link,
+  .ribbon btn:visited {
+    color: #000
+  }
+  .AHead,
+  .BreadcrumbList {
+    color: #666!important
+  }
   #lF,
   a img,
   pre code {
     border: 0
-  }
-  [type=text],
-  textarea {
-    background-color: #fff
   }
   p {
     line-height: 1.5
   }
   body {
     word-break: break-all
-  }
-  .AHead-labels,
-  .prettyprint code,
-  .ribbon {
-    color: #000
   }
   .ribbon *,
   td[colspan]:after,
@@ -3596,29 +4233,15 @@ only screen and (max-width:240px) {
   #lF .lX {
     border-top: .15em solid #000
   }
-  .ADesc,
-  .ribbon a {
-    color: #666
-  }
-  .AHead,
-  .BreadcrumbList {
-    color: #666!important
-  }
-  .aa :link,
-  .prettyprint :link,
-  .ribbon :link,
-  blockquote tbody th :link,
-  blockquote tbody th :link:hover,
-  thead :link {
-    color: #006
-  }
-  .aBodyRoot blockquote tbody th :visited,
-  .aBodyRoot blockquote tbody th :visited:hover,
-  .aBodyRoot thead :visited,
-  .aa :visited,
-  .prettyprint :visited,
-  .ribbon :visited {
-    color: #606
+  .prettyprint,
+  blockquote code,
+  blockquote td[colspan]:after,
+  blockquote var,
+  tbody th code,
+  tbody th var,
+  thead code,
+  thead var {
+    border-color: #666
   }
   .ABody {
     padding: 0 0 2em
@@ -3690,15 +4313,6 @@ only screen and (max-width:240px) {
   var {
     background: #fff;
     border-width: 1px
-  }
-  blockquote code,
-  blockquote td[colspan]:after,
-  blockquote var,
-  tbody th code,
-  tbody th var,
-  thead code,
-  thead var {
-    border-color: #666
   }
   caption {
     margin: 1.5em 0 .7em
@@ -3776,16 +4390,6 @@ only screen and (max-width:240px) {
     text-align: left
   }
 }
-@media (prefers-reduced-motion:reduce) {
-  #jsSidebarFixer,
-  :link,
-  :link *,
-  :visited,
-  :visited *,
-  h2 {
-    transition: none
-  }
-}
 @media only screen and (-ms-high-contrast:active) {
   blockquote td,
   blockquote tfoot td,
@@ -3806,12 +4410,46 @@ only screen and (-ms-high-contrast:active) {
   .AMeta,
   .Pager,
   .SocialBtns,
+  [type=button]:active,
+  [type=button]:focus,
+  [type=date]:active,
+  [type=date]:focus,
+  [type=datetime-local]:active,
+  [type=datetime-local]:focus,
+  [type=email]:active,
+  [type=email]:focus,
+  [type=month]:active,
+  [type=month]:focus,
+  [type=number]:active,
+  [type=number]:focus,
+  [type=password]:active,
+  [type=password]:focus,
+  [type=reset]:active,
+  [type=reset]:focus,
+  [type=search]:active,
+  [type=search]:focus,
+  [type=submit]:active,
+  [type=submit]:focus,
+  [type=tel]:active,
+  [type=tel]:focus,
+  [type=text]:active,
+  [type=text]:focus,
+  [type=time]:active,
+  [type=time]:focus,
+  [type=url]:active,
+  [type=url]:focus,
+  [type=week]:active,
+  [type=week]:focus,
   a:active img,
   a:focus img,
   blockquote,
-  form :active,
-  form :focus,
-  td {
+  button:active,
+  button:focus,
+  select:active,
+  select:focus,
+  td,
+  textarea:active,
+  textarea:focus {
     border-style: dotted
   }
   table,

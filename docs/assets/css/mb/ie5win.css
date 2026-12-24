@@ -5,53 +5,45 @@
 .Magazine-date *,
 .aa,
 .aa *,
+a.btn,
 body,
 body *,
+button,
 code,
 input,
 p *,
 var {
   line-height: 1
 }
-.ADesc,
-.AHead,
-iframe,
-img,
-p,
-pre,
-tr blockquote pre {
-  margin: 1em 0
-}
-.lW,
-.lX {
-  overflow-x: hidden
-}
-.ABody h2,
-.Cover .js-image-has-been-loaded div,
-.Header span,
-.Magazine-snippet,
 .Pager,
-.box,
-.lMi,
-.lSi,
+.Search,
+.commonForm-wrap select,
+.commonForm-wrap textarea,
+.lW,
 .lX,
-code,
-var {
-  height: 1px
-}
-.BlogArchive :hover,
-.Label :hover,
-.aBodyRoot a:active,
-:link,
-:visited,
-a:active,
-dfn,
-ins {
-  text-decoration: none
+pre code,
+pre samp {
+  width: 100%
 }
 a:active,
 a:active * {
   color: #fff!important
+}
+a.btn,
+button,
+input.btn {
+  padding: .3em 1em .6em;
+  white-space: pre
+}
+.lineinput,
+a.btn,
+button,
+input.btn {
+  height: 2.1em
+}
+.lW,
+.lX {
+  overflow-x: hidden
 }
 .Magazine-label,
 .Magazine-main,
@@ -63,15 +55,12 @@ td,
 th {
   word-break: break-all
 }
-.Cover img,
-.Pager,
-.Search,
-.commonForm-wrap *,
-.lW,
-.lX,
-pre code,
-pre samp {
-  width: 100%
+.ADesc,
+.ribbon .AHead,
+.ribbon .BreadcrumbList,
+:link .RichLink-meta,
+:visited .RichLink-meta {
+  color: #bbb
 }
 .Cover-img,
 .Magazine-main,
@@ -79,8 +68,10 @@ pre samp {
 :hover img {
   position: relative
 }
-.Search .btn,
-.hscroll tbody {
+.hscroll tbody,
+a.btn,
+button,
+input.btn {
   white-space: pre
 }
 .ico,
@@ -96,11 +87,14 @@ var {
 }
 .LinkList a,
 .RichLink-sep a,
+a.btn,
 kbd {
   cursor: pointer
 }
+.lineinput,
 code,
 kbd,
+textarea,
 var {
   padding: 0 .4em
 }
@@ -108,20 +102,117 @@ var {
 tbody th {
   vertical-align: top
 }
-body,
-input,
-textarea {
+.box .js-pica-thumbnail,
+a.btn,
+button,
+input.btn {
+  overflow: hidden
+}
+body {
   font-family: Arial,"MS PGothic",sans-serif
 }
 code,
 kbd,
 samp,
 var {
-  font-family: "Courier New",monospace
+  font-family: "Courier New",Courier,monospace
+}
+button,
+input,
+select,
+textarea {
+  font-size: 1em;
+  font-family: inherit
 }
 * {
   border-style: solid;
   border-width: 0
+}
+.lineinput,
+p {
+  line-height: 1.9
+}
+.BlogArchive :hover,
+.Label :hover,
+.aBodyRoot a:active,
+:link,
+:visited,
+a:active,
+dfn,
+ins {
+  text-decoration: none
+}
+.aBodyRoot :link,
+.aBodyRoot :visited,
+:hover,
+a.btn:link:hover,
+a.btn:visited:hover,
+a:active:hover {
+  text-decoration: underline
+}
+a:active {
+  background-color: #3079ed!important
+}
+.LinkList a,
+.RichLink-sep a,
+.aBodyRoot :hover {
+  text-decoration: none!important
+}
+a,
+a img {
+  border-color: #f8fbf8
+}
+.ribbon :link:hover {
+  color: #3079ed;
+  border-color: #3079ed
+}
+.ribbon :visited:hover {
+  color: #c8e;
+  border-color: #c8e
+}
+a.btn {
+  border-width: .1em;
+  text-align: center
+}
+.AHead-labels a:active,
+.SocialBtns a:active,
+.Subscribe a:active,
+a.btn:active {
+  border-style: dotted
+}
+a.btn:link,
+a.btn:visited {
+  background: ButtonFace;
+  text-decoration: none
+}
+.ribbon btn:link:hover,
+.ribbon btn:visited:hover {
+  color: #fff;
+  border-color: #363636
+}
+.lineinput,
+button,
+input.btn,
+select,
+textarea {
+  margin: 0 4px 4px 0;
+  border-width: .1em
+}
+.AAuthor,
+.ADesc,
+.AHead,
+iframe,
+img,
+p,
+pre,
+tr blockquote pre {
+  margin: 1em 0
+}
+button:active,
+input.btn:active {
+  border-style: dotted;
+  background: #3079ed;
+  color: #fff
 }
 del {
   text-decoration: line-through
@@ -130,10 +221,20 @@ dfn {
   border-bottom: 1px dotted;
   cursor: help
 }
-.medal,
-a,
-a img {
-  border-color: #f8fbf8
+.AMeta,
+.Comment p,
+.Pager,
+.RichLink a,
+.SocialBtns,
+.tl thead th,
+hr,
+tbody th,
+th {
+  border-width: 0 0 1px
+}
+.Magazine-main,
+h5 {
+  border-width: 0 0 0 .5em
 }
 #lB .lS,
 #lE,
@@ -175,17 +276,20 @@ blockquote :visited img {
 :hover img {
   top: 2px
 }
-input,
-textarea {
-  padding: .45em .4em;
-  border-width: .1em
-}
-input {
-  height: 2.1em;
-  font-size: 1em
-}
-p {
-  line-height: 1.9
+.AAuthor,
+.ABody h2,
+.Cover .js-image-has-been-loaded div,
+.Header span,
+.Magazine-snippet,
+.Pager,
+.Pager a,
+.box,
+.lMi,
+.lSi,
+.lX,
+code,
+var {
+  height: 1px
 }
 p * {
   vertical-align: text-top
@@ -208,6 +312,7 @@ p tr,
 table * {
   line-height: 1.2
 }
+.ABody form,
 .AMeta,
 .SocialBtns,
 pre {
@@ -217,20 +322,16 @@ small {
   font-size: 75%
 }
 .Pager-prev,
-.commonForm-send,
 .r {
   text-align: right
 }
-.AHead h1,
-.Attribution,
 .Pager-top,
+.SocialBtns,
 .c {
   text-align: center
 }
 textarea {
-  font-size: 1em;
-  overflow: auto;
-  margin: 0
+  overflow: auto
 }
 .uc {
   text-transform: uppercase
@@ -243,7 +344,6 @@ em {
 }
 hr {
   margin: 2em 6%;
-  border-width: 0 0 1px;
   height: 0
 }
 tr hr {
@@ -277,90 +377,53 @@ strong {
   width: 45.5%;
   padding-right: 3%
 }
-.aBodyRoot :link,
-.aBodyRoot :visited,
-:hover,
-a:active:hover {
-  text-decoration: underline
+.commonForm-pair label,
+.commonForm-pair legend {
+  float: left;
+  width: 40%;
+  text-align: right;
+  display: block
 }
-a:active {
-  background-color: #3079ed!important
+.commonForm-pair label {
+  padding: .55em 0
 }
-.LinkList a,
-.RichLink-sep a,
-.aBodyRoot :hover {
-  text-decoration: none!important
-}
-.ribbon :link:hover {
-  color: #3079ed;
-  border-color: #3079ed
-}
-.ribbon :visited:hover {
-  color: #c8e;
-  border-color: #c8e
-}
-.AHead-labels a,
-.SocialBtns a,
-.Subscribe a,
-.btn {
-  line-height: 1;
-  padding: .45em 1em;
-  border-width: .1em;
-  cursor: pointer;
-  text-align: center;
-  height: 2.1em
-}
-.Magazine-main,
-h5 {
-  border-width: 0 0 0 .5em
-}
-.AHead-labels a:active,
-.SocialBtns a:active,
-.Subscribe a:active,
-.btn:active {
-  border-style: dotted
-}
-.AHead-labels :link,
-.btn:link {
-  background: #bbe;
-  border-color: #bbe;
-  color: #1a1a1a
-}
-.btn:visited {
-  background: #1a1a1a;
-  border-color: #fff;
-  color: #fff
-}
-.ADesc,
-.ribbon .AHead,
-.ribbon .BreadcrumbList,
-:link .RichLink-meta,
-:visited .RichLink-meta {
-  color: #bbb
-}
-.baseColor .btn:link {
-  background: #24c;
-  border-color: #24c;
-  color: #f8fbf8
-}
-.baseColor .btn:visited {
-  background: #f8fbf8;
-  border-color: #111;
-  color: #111
-}
-input.btn {
-  padding: .3em 1em .6em
-}
+.Cover a,
+.Cover-meta,
+.Magazine-date,
 .Magazine-mm,
-.commonForm {
+.Magazine-yy,
+.RichLink b,
+.Search,
+.Search-txt,
+.box .js-pica-thumbnail,
+.caption,
+.commonForm,
+.js-generated-cite-in-blockquote {
   display: block
 }
 .commonForm-pair {
-  margin-bottom: 1em
+  height: 1px;
+  padding: 0 0 1em
+}
+.commonForm-pair * label {
+  float: none;
+  width: auto;
+  padding: 0;
+  display: inline
 }
 .commonForm-wrap {
   display: block;
-  margin: .5em 1em
+  width: auto
+}
+.commonForm-wrap * {
+  margin: 0 0 0 1em
+}
+.commonForm-wrap label {
+  margin-left: .5em
+}
+.commonForm-send {
+  text-align: right;
+  margin-right: -4px
 }
 .mspacer {
   margin: 1em .5em!important
@@ -383,10 +446,6 @@ input.btn {
 .ico {
   font-family: web-doc-base,serif!important
 }
-.AAuthor {
-  height: 1px;
-  margin: 1em 0
-}
 .AAuthor p,
 .ADesc p,
 .note .box,
@@ -405,6 +464,7 @@ tr .box {
 .ABody {
   margin: 3.5em 0 2em
 }
+.RichLink b,
 h1,
 h3,
 h5,
@@ -412,10 +472,23 @@ h6,
 th {
   font-weight: 400
 }
+.ABody h3,
+.Magazine h3,
+.Magazine-date,
+dt,
+h2 {
+  font-weight: 700
+}
 .AHead h1 {
   font-size: 2em;
   margin: 0;
+  text-align: center;
   padding: 2em 0
+}
+.AHead-labels :link,
+.AHead-labels :link:hover {
+  border-color: #bbe;
+  color: #1a1a1a
 }
 .ribbon .AHead h1 {
   color: #fff
@@ -436,37 +509,25 @@ th {
 }
 .AHead-labels a,
 .SocialBtns a,
-.Subscribe a,
-.js-captioned-thumbnail__large a,
-dl blockquote,
-dl dl,
-dl p,
-dl pre,
-dl table,
-li blockquote,
-li dl,
-li p,
-li pre,
-li table,
-tr blockquote,
-tr dl,
-tr p,
-tr pre {
+.Subscribe a {
+  height: 2.1em;
+  padding: .3em 1em .6em;
+  line-height: 1;
+  white-space: pre;
+  overflow: hidden;
   margin: 0 0 .5em
+}
+.AHead-labels :link {
+  background: #bbe
 }
 .AHead-labels :visited {
   background: #1a1a1a;
   border-color: #bbb;
   color: #bbb
 }
-.AHead-labels :link:hover {
-  border-color: #bbe;
-  color: #1a1a1a
-}
-.Attribution,
-.BreadcrumbList,
-.TxtNavi {
-  padding: 1em 0
+.Attribution {
+  padding: 1em 0;
+  text-align: center
 }
 .Attribution small,
 .prettyprint code {
@@ -485,10 +546,27 @@ tr pre {
   border-width: 0 0 1px;
   line-height: 2.8
 }
+.Cover h2,
+.aa,
+.prettyprint,
+blockquote,
+kbd {
+  border-width: 1px
+}
 .Cover p,
 .Cover-meta *,
 .RichLink-meta * {
   line-height: 1.4
+}
+.BreadcrumbList,
+.TxtNavi {
+  padding: 1em 0
+}
+.BreadcrumbList a,
+.TxtNavi a {
+  height: 1px;
+  padding-top: .3em;
+  padding-bottom: .3em
 }
 .Comment h3,
 .SearchResult h3 {
@@ -506,7 +584,6 @@ tr pre {
 .Comment p {
   height: 1px;
   padding: 0 3% .5em;
-  border-width: 0 0 1px;
   margin-top: 0
 }
 .Cover-img {
@@ -514,24 +591,15 @@ tr pre {
 }
 .Cover img {
   margin: 0;
-  display: block
+  display: block;
+  width: 100%
 }
 .Cover h2 {
-  border-width: 1px;
   color: #f8fbf8;
   font-size: .825em;
   padding: .6em;
   display: inline;
   height: 2.2em
-}
-.AMeta,
-.Pager,
-.RichLink a,
-.SocialBtns,
-.tl thead th,
-tbody th,
-th {
-  border-width: 0 0 1px
 }
 .Cover h3 {
   word-break: break-all;
@@ -539,12 +607,15 @@ th {
   margin: 0;
   background: #fff
 }
+.Magazine h3,
+.Magazine-yy {
+  font-size: 2em
+}
 .Cover a {
-  display: block;
   padding: .37em
 }
-.Cover-meta {
-  display: block;
+.Cover-meta,
+.SearchResult div div {
   margin: 0 .5em
 }
 .Cover {
@@ -604,13 +675,7 @@ th {
 }
 .Magazine-date {
   padding-right: 1.5em;
-  font-weight: 700;
-  display: block;
   float: left
-}
-.Magazine-yy {
-  display: block;
-  font-size: 2em
 }
 .Magazine-dd,
 .Magazine-mm {
@@ -622,13 +687,7 @@ th {
   margin-left: 5.5em;
   height: 1px
 }
-.aa,
-kbd {
-  border-width: 1px
-}
 .Magazine h3 {
-  font-size: 2em;
-  font-weight: 700;
   margin: .2em 0 0;
   padding: 0
 }
@@ -661,15 +720,6 @@ kbd {
   height: 1px;
   padding: 1em .5em 0;
   border-color: #363636!important
-}
-.RichLink b {
-  display: block;
-  font-weight: 400
-}
-.ABody h3,
-dt,
-h2 {
-  font-weight: 700
 }
 .RichLink-meta {
   color: #363636;
@@ -718,6 +768,7 @@ pre code {
   line-height: 1.6
 }
 .medal {
+  border-color: #f8fbf8;
   background: #f8fbf8;
   color: #111
 }
@@ -749,7 +800,6 @@ pre code {
   color: #f8e9be
 }
 .Search {
-  display: block;
   height: 1.9em;
   padding: 0 3em 0 0
 }
@@ -758,7 +808,6 @@ pre code {
   top: 0
 }
 .Search-txt {
-  display: block;
   width: 100%;
   left: .05em
 }
@@ -769,17 +818,13 @@ pre code {
   padding-left: 0;
   padding-right: 0;
   width: 3em;
-  right: .05em;
-  overflow: hidden
+  right: .05em
 }
 .SearchResult {
   margin-bottom: 2em
 }
 .SearchResult p {
   margin: .5em
-}
-.SearchResult div div {
-  margin: 0 .5em
 }
 .SearchResult :visited {
   color: #1a0dab
@@ -853,13 +898,8 @@ pre code {
   margin: 1em 0;
   border-color: #0a0809
 }
-.caption {
-  display: block;
-  text-align: center;
-  font-size: .875em
-}
 .box {
-  margin: 1em 0 0
+  margin: 1em 1em 0
 }
 .note,
 blockquote,
@@ -884,14 +924,18 @@ ul {
   float: left;
   margin: 0 1em 1em 3%
 }
-.box .caption {
-  float: left;
-  margin: 0 1.143em 1.143em 3%
+.caption {
+  text-align: center;
+  font-size: .875em
 }
 div .caption iframe,
 div .caption img {
   margin: 0 0 .571em;
   float: none
+}
+.box .caption {
+  float: left;
+  margin: 0 .571em 1.143em 0
 }
 dt {
   margin-top: .7em
@@ -900,6 +944,23 @@ tr ol,
 tr ul {
   margin-top: 0;
   margin-bottom: .5em
+}
+.js-captioned-thumbnail__large a,
+dl blockquote,
+dl dl,
+dl p,
+dl pre,
+dl table,
+li blockquote,
+li dl,
+li p,
+li pre,
+li table,
+tr blockquote,
+tr dl,
+tr p,
+tr pre {
+  margin: 0 0 .5em
 }
 dl blockquote p,
 li blockquote p,
@@ -1050,15 +1111,6 @@ tfoot th {
 tfoot td {
   border-width: 2px .5em 0
 }
-thead :link {
-  color: #bbe
-}
-thead :link:hover {
-  color: #3079ed
-}
-.aBodyRoot thead :visited {
-  color: #eae
-}
 .aBodyRoot thead :visited:hover {
   color: #c8e
 }
@@ -1122,9 +1174,6 @@ thead :link:hover {
   margin-right: .5em;
   border-width: 0 7px 14px;
   border-color: #777 #f8fbf8
-}
-.SocialBtns {
-  text-align: center
 }
 .SocialBtns .tw:link {
   background: #1b95e0;
@@ -1193,18 +1242,11 @@ thead :link:hover {
 .js-generated-cite-in-blockquote {
   margin: 0 1.5%;
   word-break: break-all;
-  display: block;
   font-size: .875em;
-  text-align: right;
-  color: #777
+  text-align: right
 }
 blockquote {
-  padding: 1em 1px;
-  border-width: 1px
-}
-.prettyprint {
-  border-width: 1px;
-  border-color: #777
+  padding: 1em 1px
 }
 ol.linenums {
   margin-top: 0;
@@ -1224,10 +1266,6 @@ ol.linenums {
 div .box .js-captioned-thumbnail__large {
   margin: 0 0 1em
 }
-.box .js-pica-thumbnail {
-  overflow: hidden;
-  display: block
-}
 .jsPica:active {
   background-color: transparent!important
 }
@@ -1239,12 +1277,98 @@ div .box .js-captioned-thumbnail__large {
   border-top-width: .3em
 }
 @media screen {
-  .aa :link:hover,
-  .prettyprint :link:hover,
-  :link:hover,
-  form :active {
+  .AHead,
+  .BreadcrumbList,
+  .Cover-meta,
+  .baseColor :link .RichLink-meta,
+  .baseColor :visited .RichLink-meta,
+  .js-generated-cite-in-blockquote,
+  a,
+  h6 {
+    color: #777
+  }
+  .LinkList :link,
+  .RichLink-sep :link,
+  .js-generated-link-in-blockquote,
+  .tl thead tr :link,
+  :link,
+  blockquote .tl tbody tr th :link {
+    color: #24c
+  }
+  .LinkList :visited,
+  .RichLink-sep :visited,
+  .tl tbody th,
+  .tl thead td,
+  .tl thead th,
+  .tl tr code,
+  .tl tr var,
+  :visited,
+  a.btn:visited,
+  blockquote pre code,
+  blockquote tbody th code,
+  blockquote tbody th var,
+  body,
+  btn:link,
+  thead code,
+  thead var {
+    color: #111
+  }
+  :link:hover {
     color: #3079ed;
     border-color: #3079ed
+  }
+  :visited:hover {
+    color: #515;
+    border-color: #515
+  }
+  .ribbon a {
+    color: #bbb;
+    border-color: #1a1a1a
+  }
+  .aa :link,
+  .prettyprint :link,
+  .ribbon :link,
+  thead :link {
+    color: #bbe
+  }
+  .ribbon :visited,
+  .ribbon btn:link,
+  .ribbon btn:visited {
+    color: #fff
+  }
+  .AHead-labels a:active,
+  .SocialBtns a:active,
+  .Subscribe a:active,
+  a.btn:active {
+    border-color: #f8fbf8
+  }
+  a.btn:link,
+  a.btn:link:hover,
+  a.btn:visited,
+  a.btn:visited:hover {
+    border-color: #d0d0d0;
+    color: #111
+  }
+  #lE,
+  #lF,
+  .ABody h2,
+  .ABody h2 *,
+  .lineinput:active,
+  button:active,
+  input.btn:active,
+  select:active,
+  textarea:active {
+    border-color: #3079ed
+  }
+  .ABody h2,
+  .aa :link:hover,
+  .prettyprint :link:hover,
+  input:active {
+    color: #3079ed
+  }
+  button:active,
+  input.btn:active {
+    border-color: #f8fbf8!important
   }
   a img {
     border-width: 2px
@@ -1259,29 +1383,6 @@ div .box .js-captioned-thumbnail__large {
   .tl thead td,
   .tl thead th {
     border-color: #d0d0d0
-  }
-  .tl tbody th,
-  .tl thead td,
-  .tl thead th,
-  .tl tr code,
-  .tl tr var,
-  :visited,
-  blockquote pre code,
-  blockquote tbody th code,
-  blockquote tbody th var,
-  body,
-  thead code,
-  thead var {
-    color: #111
-  }
-  .AHead,
-  .BreadcrumbList,
-  .Cover-meta,
-  .baseColor :link .RichLink-meta,
-  .baseColor :visited .RichLink-meta,
-  a,
-  h6 {
-    color: #777
   }
   .ribbon * {
     border-color: #363636
@@ -1311,44 +1412,6 @@ div .box .js-captioned-thumbnail__large {
   #lB .lS {
     padding-bottom: 1em
   }
-  .LinkList :link,
-  .RichLink-sep :link,
-  .js-generated-link-in-blockquote,
-  .tl thead tr :link,
-  :link,
-  blockquote .tl tbody tr th :link {
-    color: #24c
-  }
-  :visited:hover {
-    color: #515;
-    border-color: #515
-  }
-  .ribbon a {
-    color: #bbb;
-    border-color: #1a1a1a
-  }
-  #lE,
-  #lF,
-  .ABody h2,
-  .ABody h2 *,
-  .Cover h2 {
-    border-color: #3079ed
-  }
-  .aa :link,
-  .prettyprint :link,
-  .ribbon :link {
-    color: #bbe
-  }
-  .ribbon :visited {
-    color: #fff
-  }
-  .AHead-labels a:active,
-  .SocialBtns a:active,
-  .Subscribe a:active,
-  .btn:active {
-    border-color: #3079ed;
-    color: #3079ed
-  }
   .AHead-labels {
     color: #1a1a1a
   }
@@ -1358,10 +1421,9 @@ div .box .js-captioned-thumbnail__large {
     width: 100%;
     top: 0
   }
-  .Cover h2,
-  a:active code,
-  a:active var {
-    background: #3079ed
+  .Cover h2 {
+    background: #3079ed;
+    border-color: #3079ed
   }
   .Label div,
   .Pager,
@@ -1369,14 +1431,14 @@ div .box .js-captioned-thumbnail__large {
   .TxtNavi,
   .aBodyRoot blockquote tbody th :visited,
   .aBodyRoot blockquote tbody th :visited:hover,
+  .prettyprint,
   .prettyprint code,
   blockquote tbody th :link,
   blockquote tbody th :link:hover {
     color: #f8fbf8
   }
   .LinkList a,
-  .RichLink-sep a,
-  .prettyprint {
+  .RichLink-sep a {
     background: #111;
     color: #f8fbf8
   }
@@ -1418,14 +1480,14 @@ div .box .js-captioned-thumbnail__large {
   .tl thead tr :visited:hover {
     color: #515
   }
+  .aBodyRoot thead :visited,
   .aa :visited,
   .prettyprint :visited {
     color: #eae
   }
   .aa :visited:hover,
   .prettyprint :visited:hover {
-    color: #c8e;
-    border-color: #c8e
+    color: #c8e
   }
   .aa {
     background: #0a0809
@@ -1459,8 +1521,15 @@ div .box .js-captioned-thumbnail__large {
     background: #777;
     color: #f8fbf8
   }
-  .ABody h2 {
-    color: #3079ed
+  .prettyprint,
+  blockquote thead td,
+  blockquote thead th {
+    background: #111;
+    border-color: #777
+  }
+  a:active code,
+  a:active var {
+    background: #3079ed
   }
   .hscroll {
     margin: 1em 0;
@@ -1497,11 +1566,6 @@ div .box .js-captioned-thumbnail__large {
   tfoot td,
   tfoot th {
     border-color: #d0d0d0 #f8fbf8
-  }
-  blockquote thead td,
-  blockquote thead th {
-    background: #111;
-    border-color: #777
   }
   blockquote td {
     border-color: #d0d0d0 #d0d0d0 #777
@@ -1561,6 +1625,22 @@ div .box .js-captioned-thumbnail__large {
   th {
     font-weight: 700
   }
+  .ribbon a {
+    color: #666;
+    border-color: #fff
+  }
+  .kwd,
+  .ribbon :link,
+  .tag,
+  blockquote tbody th :link,
+  blockquote tbody th :link:hover {
+    color: #006
+  }
+  .aBodyRoot blockquote tbody th :visited,
+  .aBodyRoot blockquote tbody th :visited:hover,
+  .ribbon :visited {
+    color: #606
+  }
   p {
     line-height: 1.5
   }
@@ -1583,24 +1663,6 @@ div .box .js-captioned-thumbnail__large {
   }
   #lF .lX {
     border-top: .15em solid #000
-  }
-  .ribbon a {
-    color: #666;
-    border-color: #fff
-  }
-  .kwd,
-  .ribbon :link,
-  .tag,
-  blockquote tbody th :link,
-  blockquote tbody th :link:hover,
-  thead :link {
-    color: #006
-  }
-  .aBodyRoot blockquote tbody th :visited,
-  .aBodyRoot blockquote tbody th :visited:hover,
-  .aBodyRoot thead :visited,
-  .ribbon :visited {
-    color: #606
   }
   .ABody {
     margin: 0 0 2em
@@ -1657,6 +1719,7 @@ div .box .js-captioned-thumbnail__large {
   var {
     border-width: 1px
   }
+  .prettyprint,
   blockquote code,
   blockquote var,
   tbody th code,

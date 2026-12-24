@@ -2,10 +2,14 @@
 .AMeta,
 .Pager,
 .SocialBtns,
+.lineinput:active,
 a:active img,
 blockquote,
-form :active,
-td {
+button:active,
+input.btn:active,
+select:active,
+td,
+textarea:active {
   border-style: dotted
 }
 table,
