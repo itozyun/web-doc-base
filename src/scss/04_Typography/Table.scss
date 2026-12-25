@@ -92,12 +92,12 @@
     @include media-screen {
         color : $dark-color;
         @if ua.$Modern {
-            color : dark-color-to-var($dark-color);
+            // color : dark-color-to-var($dark-color);
         }
         @include mq(dark) {
             color : $light-color;
             @if ua.$Modern {
-                color : light-color-to-var($light-color);
+                // color : light-color-to-var($light-color);
             }
         }
     }
@@ -110,12 +110,12 @@
         &:hover {
             color : $dark-hover-color;
             @if ua.$Modern {
-                color : dark-color-to-var($dark-hover-color);
+                // color : dark-color-to-var($dark-hover-color);
             }
             @include mq(dark) {
                 color : $light-hover-color;
                 @if ua.$Modern {
-                    color : light-color-to-var($light-hover-color);
+                    // color : light-color-to-var($light-hover-color);
                 }
             }
         }

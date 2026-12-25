@@ -23,29 +23,42 @@
     }
 
     @include media-screen {
+    // test -> https://outcloud.blogspot.com/2021/08/richlink.html
+        // fill color
         @include background-responsive(color.$Light_casual_fill, noprint);
-
-        // test -> https://outcloud.blogspot.com/2021/08/richlink.html
-
-        blockquote tbody th &,
-        thead &,
-        .tl tr & {
-            @include background-responsive(color.$Light_casual_fill, noprint);
-            @include text-color-responsive-force(color.$Light_text, noprint);
-        }
 
         blockquote &,
         tbody th & {
-            @include background-responsive(color.$Light_casual_text, noprint);
-            @include text-color-responsive(color.$Light_fill, noprint);
+            @include background-responsive-force(color.$Light_fill, noprint);
         }
-        blockquote thead & { // 何故か↑と分離しないと blockquote が消えてしまう
-            @include background-responsive(color.$Light_casual_text, noprint);
-            @include text-color-responsive(color.$Light_fill, noprint);
+        .tl tbody th & {
+            @include background-responsive(color.$Light_casual_fill, noprint);
         }
-        blockquote .tl tr & { // 何故か↑と分離しないと blockquote が消えてしまう
-            @include background-responsive(color.$Light_casual_text, noprint);
-            @include text-color-responsive(color.$Light_fill, noprint);
+        blockquote .tl tbody th & { // 何故か↑と分離しないと blockquote が消えてしまう
+            @include background-responsive-force(color.$Light_fill, noprint);
+        }
+
+        // text color
+                   thead    &,
+        blockquote tbody th & {
+            @include text-color-responsive-force(color.$Light_text, noprint);
+        }
+        // link colors
+                   thead    :link &,
+        blockquote tbody th :link & {
+            @include text-color-responsive-force(color.$Light_link, noprint);
+        }
+                   thead    :visited &,
+        blockquote tbody th :visited & {
+            @include text-color-responsive-force(color.$Light_visited, noprint);
+        }
+                   thead    :link:hover &,
+        blockquote tbody th :link:hover & {
+            @include text-color-responsive-force(color.$Light_hover, noprint);
+        }
+                   thead    :visited:hover &,
+        blockquote tbody th :visited:hover & {
+            @include text-color-responsive-force(color.$Light_visited_hover, noprint);
         }
     }
     @include media-print-fallback {
